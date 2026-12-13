@@ -9,7 +9,7 @@
       - torso
       organs:
         brain: OrganHumanBrain
-        tongue: OrganHumanTongue # LuaM: add a tongue slot for surgery
+        tongue: OrganDwarfTongue # LuaM: used by voice surgery
         eyes: OrganHumanEyes
     torso:
       part: TorsoHuman

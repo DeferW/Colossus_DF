@@ -16,6 +16,7 @@
       connections:
       - torso
       organs:
+        tongue: OrganHydrakinTongue # LuaM: used by voice surgery
         brain: OrganHydrakinBrain
         eyes: OrganHumanEyes
     torso:

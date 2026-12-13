@@ -8,6 +8,7 @@ using Content.Shared.Bed.Sleep;
 using Content.Shared.Damage;
 using Content.Shared.Damage.ForceSay;
 using Content.Shared._DV.Harpy;
+using Content.Shared._LuaM.ThroatSurgery; // LuaM
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -44,6 +45,11 @@ namespace Content.Server._DV.Harpy
             SubscribeLocalEvent<InstrumentComponent, StatusEffectAddedEvent>(OnStatusEffect);
             SubscribeLocalEvent<InstrumentComponent, DamageChangedEvent>(OnDamageChanged);
 
+            // LuaM-start: stop singing as soon as the singer loses their voice.
+            SubscribeLocalEvent<VocalCordsDamagedComponent, ComponentStartup>(OnVocalCordsDamaged);
+            SubscribeLocalEvent<VocalModuleMissingComponent, ComponentStartup>(OnVocalModuleMissing);
+            // LuaM-end
+
             // This is intended to intercept the UI event and stop the MIDI UI from opening if the
             // singer is unable to sing. Thus it needs to run before the ActivatableUISystem.
             SubscribeLocalEvent<HarpySingerComponent, OpenUiActionEvent>(OnInstrumentOpen, before: new[] { typeof(ActivatableUISystem) });
@@ -60,6 +66,20 @@ namespace Content.Server._DV.Harpy
                 CloseMidiUi(args.Equipee);
             }
         }
+
+        // LuaM-start
+        private void OnVocalCordsDamaged(Entity<VocalCordsDamagedComponent> ent, ref ComponentStartup args)
+        {
+            if (HasComp<HarpySingerComponent>(ent))
+                CloseMidiUi(ent);
+        }
+
+        private void OnVocalModuleMissing(Entity<VocalModuleMissingComponent> ent, ref ComponentStartup args)
+        {
+            if (HasComp<HarpySingerComponent>(ent))
+                CloseMidiUi(ent);
+        }
+        // LuaM-end
 
         private void OnMobStateChangedEvent(EntityUid uid, InstrumentComponent component, MobStateChangedEvent args)
         {
@@ -142,7 +162,11 @@ namespace Content.Server._DV.Harpy
         {
             // CanSpeak covers all reasons you can't talk, including being incapacitated
             // (crit/dead), asleep, or for any reason mute inclding glimmer or a mime's vow.
-            var canNotSpeak = !_blocker.CanSpeak(uid);
+            // LuaM-start: damaged cords allow whispering but cannot sing.
+            var canNotSpeak = !_blocker.CanSpeak(uid) ||
+                HasComp<VocalCordsDamagedComponent>(uid) ||
+                HasComp<VocalModuleMissingComponent>(uid);
+            // LuaM-end
             var zombified = TryComp<ZombieComponent>(uid, out var _);
             var muzzled = _inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
                 TryComp<AddAccentClothingComponent>(maskUid, out var accent) &&

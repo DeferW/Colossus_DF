@@ -4,6 +4,7 @@
   name: Urist McHardDrive
   abstract: true
   components:
+  - type: VocalModuleMissing # LuaM: cleared when the voice module is installed
   - type: HarpySinger # Mono
   - type: Instrument # Mono
     allowPercussion: true

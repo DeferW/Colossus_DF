@@ -1,0 +1,60 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: SurgeryRemoveVocalModule
+  parent: SurgeryBase
+  name: Remove vocal module
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepExtractVocalModule
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: vocal_module
+  - type: SurgeryOrganCondition
+    organ:
+    - type: VocalModule
+
+- type: entity
+  id: SurgeryInstallVocalModule
+  parent: SurgeryBase
+  name: Install vocal module
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInsertVocalModule
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: vocal_module
+  - type: SurgeryOrganCondition
+    organ:
+    - type: VocalModule
+    inverse: true
+    reattaching: true
+
+- type: entity
+  id: SurgeryStepExtractVocalModule
+  parent: SurgeryStepRemoveOrgan
+  name: Extract the vocal module
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 5
+
+- type: entity
+  id: SurgeryStepInsertVocalModule
+  parent: SurgeryStepInsertOrgan
+  name: Insert the vocal module
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: VocalModule
+    duration: 5

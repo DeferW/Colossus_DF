@@ -9,7 +9,7 @@
       - torso
       organs:
         brain: OrganHumanBrain
-        tongue: OrganHumanTongue # LuaM: add a tongue slot for surgery
+        tongue: OrganYowieTongue # LuaM: used by voice surgery
     torso:
       part: TorsoHuman
       connections:

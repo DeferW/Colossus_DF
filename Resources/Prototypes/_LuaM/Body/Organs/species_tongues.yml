@@ -1,0 +1,111 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: OrganAriralTongue
+  parent: OrganHumanTongue
+  name: ariral tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganAvaliTongue
+  parent: OrganHumanTongue
+  name: avali tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganChitinidTongue
+  parent: OrganHumanTongue
+  name: chitinid tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganDemonTongue
+  parent: OrganHumanTongue
+  name: arcana tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganDionaTongue
+  parent: OrganHumanTongue
+  name: diona tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganDwarfTongue
+  parent: OrganHumanTongue
+  name: dwarf tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganFelinidTongue
+  parent: OrganHumanTongue
+  name: felinid tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganHarpyTongue
+  parent: OrganHumanTongue
+  name: harpy tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganHydrakinTongue
+  parent: OrganHumanTongue
+  name: hydrakin tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganMothTongue
+  parent: OrganHumanTongue
+  name: moth tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganOniTongue
+  parent: OrganHumanTongue
+  name: oni tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganReptilianTongue
+  parent: OrganHumanTongue
+  name: reptilian tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganRodentiaTongue
+  parent: OrganHumanTongue
+  name: ratkin tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganSharkTongue
+  parent: OrganHumanTongue
+  name: plafeim tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganSlimePersonTongue
+  parent: OrganHumanTongue
+  name: slime person tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganTajaranTongue
+  parent: OrganHumanTongue
+  name: tajaran tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganVulpkaninTongue
+  parent: OrganHumanTongue
+  name: vulpkanin tongue
+  description: A tongue extracted for vocal cord surgery.
+
+- type: entity
+  id: OrganYowieTongue
+  parent: OrganHumanTongue
+  name: yowie tongue
+  description: A tongue extracted for vocal cord surgery.

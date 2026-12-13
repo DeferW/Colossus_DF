@@ -8,6 +8,7 @@
       connections:
       - torso
       organs:
+        tongue: OrganDionaTongue # LuaM: used by voice surgery
         brain: OrganDionaBrainNymph
     torso:
       part: TorsoDiona

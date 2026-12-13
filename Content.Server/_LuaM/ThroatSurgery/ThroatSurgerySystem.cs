@@ -34,8 +34,6 @@ public sealed partial class ThroatSurgerySystem : SharedThroatSurgerySystem
         SubscribeLocalEvent<VocalCordsSelectVoiceStepComponent, SurgeryStepEvent>(OnVoiceStep);
         SubscribeLocalEvent<VocalCordsFixVoiceStepComponent, SurgeryStepEvent>(OnFixVoice);
         SubscribeLocalEvent<ThroatRetractedComponent, ComponentShutdown>(OnThroatRetractedShutdown);
-        SubscribeLocalEvent<VocalCordsDamagedComponent, EmoteEvent>(OnDamagedEmote,
-            before: [typeof(VocalSystem), typeof(MumbleAccentSystem)]);
         SubscribeLocalEvent<VocalCordsTunedComponent, EmoteEvent>(OnTunedEmote,
             before: [typeof(VocalSystem), typeof(MumbleAccentSystem)]);
         Subs.BuiEvents<VocalCordsVoiceUiComponent>(ThroatSurgeryUiKey.Voice,
@@ -95,12 +93,6 @@ public sealed partial class ThroatSurgerySystem : SharedThroatSurgerySystem
         EnsureComp<VocalCordsTunedComponent>(args.Body);
         RemComp<VocalCordsVoiceSelectedComponent>(args.Part);
         RemComp<VocalCordsTuningIncisionComponent>(args.Part);
-    }
-
-    private void OnDamagedEmote(Entity<VocalCordsDamagedComponent> ent, ref EmoteEvent args)
-    {
-        if (args.Emote.ID == "Scream")
-            args.Handled = true;
     }
 
     private void OnTunedEmote(Entity<VocalCordsTunedComponent> ent, ref EmoteEvent args)

@@ -7,6 +7,8 @@
       part: HeadSlime
       connections:
       - torso
+      organs:
+        tongue: OrganSlimePersonTongue # LuaM: used by voice surgery
     torso:
       part: TorsoSlime
       connections:

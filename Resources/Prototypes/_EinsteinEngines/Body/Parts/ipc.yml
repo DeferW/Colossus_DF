@@ -58,6 +58,8 @@
   components:
   - type: BodyPart
     organs: # posibrain is stored in the torso
+      vocal_module: # LuaM: replacement heads can seat the voice module
+        id: vocal_module
       eyes:
         id: "eyes"
 

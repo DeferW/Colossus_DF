@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Content.Server._LuaM.ThroatSurgery; // LuaM
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
 using Content.Shared._EinsteinEngines.Language;
@@ -18,6 +19,7 @@ namespace Content.Server.Corvax.TTS;
 // ReSharper disable once InconsistentNaming
 public sealed partial class TTSSystem : EntitySystem
 {
+    [Dependency] private VocalModuleSystem _vocalModules = default!; // LuaM
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private TTSManager _ttsManager = default!;
@@ -80,7 +82,7 @@ public sealed partial class TTSSystem : EntitySystem
 
     private void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
     {
-        var voiceId = component.VoicePrototypeId;
+        var voiceId = component.VoicePrototypeId ?? _vocalModules.GetVoice(uid); // LuaM: module can supply the voice for an unconfigured character
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
             voiceId == null)
@@ -104,7 +106,7 @@ public sealed partial class TTSSystem : EntitySystem
 
     private void OnEntitySpokeToEntity(EntityUid uid, TTSComponent component, EntitySpokeToEntityEvent args)
     {
-        var voiceId = component.VoicePrototypeId;
+        var voiceId = component.VoicePrototypeId ?? _vocalModules.GetVoice(uid); // LuaM: module can supply the voice for an unconfigured character
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
             voiceId == null)
@@ -127,7 +129,7 @@ public sealed partial class TTSSystem : EntitySystem
             !TryComp(args.Source, out TTSComponent? component))
             return;
 
-        var voiceId = component.VoicePrototypeId;
+        var voiceId = component.VoicePrototypeId ?? _vocalModules.GetVoice(args.Source); // LuaM
         if (voiceId == null)
             return;
 

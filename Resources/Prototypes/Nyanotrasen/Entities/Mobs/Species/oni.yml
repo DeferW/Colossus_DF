@@ -41,7 +41,7 @@
       215: Dead
   # LuaM-end
   - type: Body
-    prototype: Human
+    prototype: Oni # LuaM: use the oni tongue
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:

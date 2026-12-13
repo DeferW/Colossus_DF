@@ -1,4 +1,5 @@
 using Content.Server.Administration.Logs;
+using Content.Server._LuaM.ThroatSurgery; // LuaM
 using Content.Server.AlertLevel;
 using Content.Server._EinsteinEngines.Language; // Corvax-TTS
 using Content.Server.Chat.Systems;
@@ -31,6 +32,7 @@ namespace Content.Server.Communications
     public sealed partial class CommunicationsConsoleSystem : EntitySystem
     {
         [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+        [Dependency] private VocalModuleSystem _vocalModules = default!; // LuaM
         [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
         [Dependency] private ChatSystem _chatSystem = default!;
         [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
@@ -278,7 +280,7 @@ namespace Content.Server.Communications
             if (message.Actor is { Valid: true } actor &&
                 TryComp<TTSComponent>(actor, out var tts))
             {
-                voice = tts.VoicePrototypeId ?? string.Empty;
+                voice = (tts.VoicePrototypeId ?? _vocalModules.GetVoice(actor))?.Id ?? string.Empty; // LuaM
                 language = _language.GetLanguage(actor);
             }
 // Corvax-TTS-end.

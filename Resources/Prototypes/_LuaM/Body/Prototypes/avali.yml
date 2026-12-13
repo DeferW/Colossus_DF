@@ -8,6 +8,7 @@
       connections:
       - torso
       organs:
+        tongue: OrganAvaliTongue # LuaM: used by voice surgery
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
     torso:

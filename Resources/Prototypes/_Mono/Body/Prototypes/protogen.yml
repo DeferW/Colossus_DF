@@ -8,6 +8,7 @@
       connections:
       - torso
       organs:
+        vocal_module: OrganProtogenVocalModule # LuaM: used by voice surgery
         brain: OrganProtogenBrain
         eyes: OrganProtogenEyes
     torso:

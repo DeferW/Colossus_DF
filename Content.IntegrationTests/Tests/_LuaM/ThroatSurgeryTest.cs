@@ -4,13 +4,16 @@
  * See AGPLv3.txt for details.
  */
 
+using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Body.Systems;
 using Content.Server._Shitmed.Medical.Surgery;
 using Content.Shared._LuaM.ThroatSurgery;
 using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Part;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Corvax.TTS;
 using Content.Shared.Hands.EntitySystems;
@@ -22,6 +25,58 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class ThroatSurgeryTest
 {
+    [Test]
+    public async Task PlayableBodiesHaveDistinctVoiceOrgansAndModulesOnlyWorkWhenInstalled()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var body = entities.System<BodySystem>();
+            var blocker = entities.System<ActionBlockerSystem>();
+            var voice = server.ProtoMan.EnumeratePrototypes<TTSVoicePrototype>().First(proto => proto.RoundStart).ID;
+            var organPrototypes = new HashSet<string>();
+
+            foreach (var species in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>().Where(proto => proto.RoundStart))
+            {
+                var patient = entities.SpawnEntity(species.Prototype, map.GridCoords);
+                var (head, _) = body.GetBodyChildrenOfType(patient, BodyPartType.Head).Single();
+                var (organ, component) = body.GetPartOrgans(head).Single(org => org.Component.SlotId is "tongue" or "vocal_module");
+                var proto = entities.GetComponent<MetaDataComponent>(organ).EntityPrototype!.ID;
+                Assert.That(organPrototypes.Add(proto), Is.True, $"{species.ID} shares its voice organ");
+
+                if (component.SlotId == "tongue")
+                {
+                    Assert.That(entities.HasComponent<SurgicalTongueComponent>(organ), Is.True, $"{species.ID} has no surgical tongue");
+                    continue;
+                }
+
+                var module = entities.GetComponent<VocalModuleComponent>(organ);
+                Assert.That(blocker.CanSpeak(patient), Is.True);
+                body.RemoveOrgan(organ, component);
+                Assert.That(entities.HasComponent<VocalModuleMissingComponent>(patient), Is.True);
+                Assert.That(blocker.CanSpeak(patient), Is.False);
+
+                module.Voice = voice;
+                var detached = new TransformSpeakerVoiceEvent(patient, "default");
+                entities.EventBus.RaiseLocalEvent(patient, detached);
+                Assert.That(detached.VoiceId, Is.EqualTo("default"));
+
+                Assert.That(body.InsertOrgan(head, organ, component.SlotId), Is.True);
+                Assert.That(entities.HasComponent<VocalModuleMissingComponent>(patient), Is.False);
+                Assert.That(blocker.CanSpeak(patient), Is.True);
+                var installed = new TransformSpeakerVoiceEvent(patient, "default");
+                entities.EventBus.RaiseLocalEvent(patient, installed);
+                Assert.That(installed.VoiceId, Is.EqualTo(voice));
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task CanDamageRepairAndTuneBeforeReattachingTheTongue()
     {

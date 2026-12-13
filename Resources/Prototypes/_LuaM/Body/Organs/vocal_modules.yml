@@ -1,0 +1,32 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: BaseVocalModule
+  abstract: true
+  parent: BaseItem
+  description: An electronic voice module. Use it in hand to configure the voice before installing it.
+  components:
+  - type: Sprite
+    sprite: _EinsteinEngines/Mobs/Species/IPC/organs.rsi
+    state: tongue
+  - type: Item
+    size: Small
+  - type: Organ
+    slotId: vocal_module
+  - type: VocalModule
+  - type: UserInterface
+    interfaces:
+      enum.ThroatSurgeryUiKey.Module:
+        type: ThroatSurgeryBoundUserInterface
+
+- type: entity
+  id: OrganIPCVocalModule
+  parent: BaseVocalModule
+  name: IPC vocal module
+
+- type: entity
+  id: OrganProtogenVocalModule
+  parent: BaseVocalModule
+  name: protogen vocal module

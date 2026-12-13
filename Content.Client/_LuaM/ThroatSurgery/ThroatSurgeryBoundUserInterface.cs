@@ -20,7 +20,9 @@ public sealed partial class ThroatSurgeryBoundUserInterface(EntityUid owner, Enu
         base.Open();
 
         var window = this.CreateWindow<VoiceMaskNameChangeWindow>();
-        window.ShowVoicePickerOnly();
+        window.ShowVoicePickerOnly(Loc.GetString(UiKey is ThroatSurgeryUiKey.Module
+            ? "throat-surgery-module-voice-picker"
+            : "throat-surgery-voice-picker"));
         window.ReloadVoices(_prototypes);
         window.OnVoiceChange += voice => SendMessage(new ThroatSurgerySelectVoiceMessage(voice));
     }

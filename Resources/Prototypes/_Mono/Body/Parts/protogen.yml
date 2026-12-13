@@ -40,6 +40,12 @@
   name: "protogen head"
   parent: [PartProtogen, BaseHead]
   components:
+  # LuaM-start: replacement heads can seat the voice module.
+  - type: BodyPart
+    organs:
+      vocal_module:
+        id: vocal_module
+  # LuaM-end
   - type: Sprite
     sprite: _Mono/Mobs/Species/Protogen/parts.rsi
     state: "head_m"

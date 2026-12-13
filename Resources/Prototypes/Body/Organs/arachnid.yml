@@ -227,5 +227,10 @@
   name: tongue
   description: "A fleshy muscle mostly used for lying."
   components:
+  # LuaM-start: enable tongue surgery.
+  - type: Organ
+    slotId: tongue
+  - type: SurgicalTongue
+  # LuaM-end
   - type: Sprite
     state: tongue

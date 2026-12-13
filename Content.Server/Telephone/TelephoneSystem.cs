@@ -7,6 +7,7 @@ using Content.Server.Speech;
 using Content.Server.Speech.Components;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server._LuaM.Telephone; // LuaM
+using Content.Server._LuaM.ThroatSurgery; // LuaM
 using Content.Shared.Chat;
 using Content.Shared.Corvax.TTS; // Corvax-TTS
 using Content.Shared.Database;
@@ -44,6 +45,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private TelephoneRelayChatSystem _relayChat = default!; // LuaM
+    [Dependency] private VocalModuleSystem _vocalModules = default!; // LuaM
 
     // Has set used to prevent telephone feedback loops
     private HashSet<(EntityUid, string, Entity<TelephoneComponent>)> _recentChatMessages = new();
@@ -140,14 +142,16 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     private void SyncRelayedSpeakerTts(EntityUid messageSource, EntityUid speaker)
     {
         var speakerTts = EnsureComp<TTSComponent>(speaker);
+        // LuaM-start: a configured voice module can supply a default for an unconfigured character.
         if (!TryComp<TTSComponent>(messageSource, out var sourceTts) ||
-            string.IsNullOrEmpty(sourceTts.VoicePrototypeId))
+            (sourceTts.VoicePrototypeId ?? _vocalModules.GetVoice(messageSource)) is not { } voice)
         {
             speakerTts.VoicePrototypeId = null;
             return;
         }
 
-        var voiceEv = new TransformSpeakerVoiceEvent(messageSource, sourceTts.VoicePrototypeId);
+        var voiceEv = new TransformSpeakerVoiceEvent(messageSource, voice.Id);
+        // LuaM-end
         RaiseLocalEvent(messageSource, voiceEv);
         speakerTts.VoicePrototypeId = voiceEv.VoiceId;
     }

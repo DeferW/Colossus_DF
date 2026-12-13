@@ -11,6 +11,7 @@ namespace Content.Shared._LuaM.ThroatSurgery;
 public enum ThroatSurgeryUiKey : byte
 {
     Voice,
+    Module,
 }
 
 [Serializable, NetSerializable]

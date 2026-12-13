@@ -8,6 +8,7 @@
       connections:
       - torso
       organs:
+        tongue: OrganGoblinTongue # LuaM: used by voice surgery
         brain: OrganGoblinBrain
         eyes: OrganGoblinEyes
     torso:

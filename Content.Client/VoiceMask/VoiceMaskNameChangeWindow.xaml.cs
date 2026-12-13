@@ -55,10 +55,11 @@ public sealed partial class VoiceMaskNameChangeWindow : FancyWindow
      * This code is licensed under AGPLv3. See AGPLv3.txt.
      */
     // LuaM-start
-    public void ShowVoicePickerOnly()
+    public void ShowVoicePickerOnly(string title)
     {
         MaskSettings.Visible = false;
-        Title = Loc.GetString("throat-surgery-voice-picker");
+        TTSContainer.Visible = true;
+        Title = title;
     }
     // LuaM-end
 

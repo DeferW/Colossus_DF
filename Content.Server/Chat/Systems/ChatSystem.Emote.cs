@@ -3,6 +3,7 @@ using Content.Shared.Chat; // Einstein Engines - Languages
 using System.Collections.Immutable;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;
+using Content.Shared._LuaM.ThroatSurgery; // LuaM
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -92,8 +93,13 @@ public partial class ChatSystem
         bool forceEmote = false
         )
     {
-        if (!forceEmote && !AllowedToUseEmote(source, emote))
+        /* LuaCorp - Voice surgery - Block vocal emotes when voice is impaired.
+         * This code is licensed under AGPLv3. See AGPLv3.txt.
+         */
+        // LuaM-start
+        if (forceEmote ? IsVocalEmoteBlocked(source, emote) : !AllowedToUseEmote(source, emote))
             return;
+        // LuaM-end
 
         // check if proto has valid message for chat
         if (emote.ChatMessages.Count != 0)
@@ -211,6 +217,11 @@ public partial class ChatSystem
     /// <returns></returns>
     private bool AllowedToUseEmote(EntityUid source, EmotePrototype emote)
     {
+        // LuaM-start
+        if (IsVocalEmoteBlocked(source, emote))
+            return false;
+        // LuaM-end
+
         // If emote is in AllowedEmotes, it will bypass whitelist and blacklist
         if (TryComp<SpeechComponent>(source, out var speech) &&
             speech.AllowedEmotes.Contains(emote.ID))
@@ -235,8 +246,21 @@ public partial class ChatSystem
     }
 
 
+    // LuaM-start
+    private bool IsVocalEmoteBlocked(EntityUid entity, EmotePrototype emote)
+    {
+        return emote.Category.HasFlag(EmoteCategory.Vocal) &&
+            (HasComp<VocalCordsDamagedComponent>(entity) || HasComp<VocalModuleMissingComponent>(entity));
+    }
+    // LuaM-end
+
     private void InvokeEmoteEvent(EntityUid uid, EmotePrototype proto)
     {
+        // LuaM-start
+        if (IsVocalEmoteBlocked(uid, proto))
+            return;
+        // LuaM-end
+
         var ev = new EmoteEvent(proto);
         RaiseLocalEvent(uid, ref ev);
     }

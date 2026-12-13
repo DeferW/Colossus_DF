@@ -8,6 +8,7 @@
       connections:
       - torso
       organs:
+        vocal_module: OrganIPCVocalModule # LuaM: used by voice surgery
         eyes: OrganIPCEyes
     torso:
       part: TorsoIPC
