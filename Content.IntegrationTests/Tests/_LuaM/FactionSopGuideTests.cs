@@ -35,6 +35,8 @@ public sealed class FactionSopGuideTests
             var system = entities.System<GuidebookSystem>();
             foreach (var (guide, parent, book, jobs) in new[]
             {
+                ("ColossusSecurityCode", "Caelestinus", "BookColossusSOP",
+                    new[] { "SecurityGuard", "StationRepresentative" }),
                 ("ColossusTSFCode", "ColossusTSFRoles", "BookTSFSOP",
                     new[] { "Sheriff", "Bailiff", "TsfMarsoc", "SeniorOfficer", "Brigmedic", "Deputy", "TsfEngineer", "TsfBorg" }),
                 ("ColossusNordfallCharter", "ColossusNordfallRoles", "BookNordfallSOP",
@@ -53,7 +55,19 @@ public sealed class FactionSopGuideTests
                 var entry = prototypes.Index<GuideEntryPrototype>(guide);
                 using var reader = resources.ContentFileReadText(entry.Text);
                 var xml = reader.ReadToEnd();
-                Assert.That(xml, Does.Contain("10-100").And.Contain("45 до 60 минут").And.Contain("LuaMRuleset"));
+                if (guide == "ColossusSecurityCode")
+                {
+                    Assert.That(xml, Does.Contain("ColossusOrders").And.Contain("5 000 000").And.Contain("LuaMRuleset"));
+                    foreach (var topic in new[] { "ColossusOrders", "ColossusIllegalResearch" })
+                    {
+                        var key = new ProtoId<GuideEntryPrototype>(topic);
+                        using var article = resources.ContentFileReadText(prototypes.Index(key).Text);
+                        using var panel = new Document();
+                        Assert.That(parser.TryAddMarkup(panel, article.ReadToEnd()), Is.True, topic);
+                    }
+                }
+                else
+                    Assert.That(xml, Does.Contain("10-100").And.Contain("45 до 60 минут").And.Contain("LuaMRuleset"));
                 using var document = new Document();
                 Assert.That(parser.TryAddMarkup(document, xml), Is.True, guide);
 

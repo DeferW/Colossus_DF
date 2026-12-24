@@ -133,6 +133,7 @@
 # LuaM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Caelestinus
+  children: [ ColossusSecurityCode ] # LuaM
   name: guide-entry-caelestinus # LuaM: Caelestinus > guide-entry-caelestinus
   text: "/ServerInfo/_LuaM/Guidebook/Factions/Coloss/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Factions/caelestinus.xml > /ServerInfo/_LuaM/Guidebook/Factions/Coloss/Index.xml
   priority: 30 # LuaM: 4 > 30 (section order)

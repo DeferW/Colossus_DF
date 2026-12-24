@@ -28,6 +28,7 @@
   - Captain
   - Frontier
   guides:
+  - ColossusSecurityCode # LuaM
   - Caelestinus
   special:
 #  - !type:AddImplantSpecial  # LuaM Commented
@@ -48,6 +49,7 @@
     pocket1: WeaponEnergyGunLawbringer
   storage:
     back:
+    - BookColossusSOP # LuaM
     - EncryptionKeyService
     - EncryptionKeySecurity
   # - ShipVoucherFrontierGuard # Mono

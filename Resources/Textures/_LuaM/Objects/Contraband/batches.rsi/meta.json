@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original procedural pixel art for Monolith-DS",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mirage"
+    },
+    {
+      "name": "euphoria"
+    },
+    {
+      "name": "oblivion"
+    },
+    {
+      "name": "cards"
+    },
+    {
+      "name": "spoofer"
+    },
+    {
+      "name": "cipher"
+    },
+    {
+      "name": "neural"
+    },
+    {
+      "name": "implants"
+    },
+    {
+      "name": "bionics"
+    },
+    {
+      "name": "boosters"
+    },
+    {
+      "name": "guidance"
+    },
+    {
+      "name": "matrix"
+    }
+  ]
+}

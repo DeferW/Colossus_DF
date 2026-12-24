@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/15/2026 11:08:28
-  entityCount: 10411
+  entityCount: 10412
 maps:
 - 1
 grids:
@@ -26196,6 +26196,14 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
+- proto: ComputerCrimeControl
+  entities:
+  - uid: 10426
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -8.5,35.5
 - proto: ComputerBroken
   entities:
   - uid: 3258

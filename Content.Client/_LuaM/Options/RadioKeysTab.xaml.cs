@@ -43,6 +43,11 @@ public sealed partial class RadioKeysTab : Control
             var name = new Label
             {
                 Text = Loc.GetString(channel.Name),
+                // LuaM-start
+                ToolTip = channel.MaxRange is > 0
+                    ? Loc.GetString("radio-key-distance", ("frequency", channel.Frequency / 10f), ("range", channel.MaxRange.Value))
+                    : Loc.GetString("radio-key-unlimited", ("frequency", channel.Frequency / 10f)),
+                // LuaM-end
                 FontColorOverride = channel.Color,
                 HorizontalExpand = true,
                 VerticalAlignment = VAlignment.Center,

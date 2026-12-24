@@ -1416,9 +1416,11 @@
     color: "#b89f25"
   - type: MarketModifier # In the case someone got a computer board from QM locker, they can use it to sell on a ship if they have the grids, just to make sure its useless.
     mod: 0
-  # - type: GuideHelp # Frontier: guidebook removed
-  #   guides: # Frontier: guidebook removed
-  #   - Cargo # Frontier: guidebook removed
+  # LuaM-start
+  - type: GuideHelp
+    guides:
+    - LuaMSupplyContracts
+  # LuaM-end
 
 - type: entity
   parent: BaseComputerAiAccess

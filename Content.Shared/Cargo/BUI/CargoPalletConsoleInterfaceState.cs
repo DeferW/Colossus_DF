@@ -9,6 +9,7 @@ public sealed class CargoPalletConsoleInterfaceState : BoundUserInterfaceState
     /// estimated apraised value of all the entities on top of pallets on the same grid as the console
     /// </summary>
     public int Appraisal;
+    public bool HasContraband; // LuaM
 
     /// <summary>
     /// number of entities on top of pallets on the same grid as the console

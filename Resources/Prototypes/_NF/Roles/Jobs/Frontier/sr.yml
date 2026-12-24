@@ -36,6 +36,7 @@
   accessGroups:
   - ColossusCommandAccess # LuaM: AllAccessMono > ColossusCommandAccess, no TSF access
   guides:
+  - ColossusSecurityCode # LuaM
   - Caelestinus
   special:
   - !type:AddComponentSpecial
@@ -67,6 +68,7 @@
     pocket1: WeaponEnergyGunLawbringer
   storage:
     back:
+    - BookColossusSOP # LuaM
     - Flash
     - RubberStampSr
     - DoorRemoteCommand

@@ -8,6 +8,7 @@
   bookRoot: false # LuaM: guidebook architecture v2.1
   children: # LuaM: scenario-based guidebook navigation
   - CargoHauling
+  - LuaMSupplyContracts
   - ColossusCourier
   - LuaMContraband
   - LuaMDroneLoot
@@ -21,3 +22,9 @@
   text: /ServerInfo/_LuaM/Guidebook/Activities/Courier.xml
   priority: 35
 # LuaM-end
+
+- type: guideEntry
+  id: LuaMSupplyContracts
+  name: guide-entry-luam-supply-contracts
+  text: /ServerInfo/_LuaM/Guidebook/Activities/SupplyContracts.xml
+  priority: 31

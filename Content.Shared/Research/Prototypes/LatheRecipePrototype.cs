@@ -85,7 +85,9 @@ namespace Content.Shared.Research.Prototypes
         public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> Reagents = new();
 
         [DataField]
-        public float MaterialDiscountScale = 1f; // Mono - changed from bool to float
+        public float MaterialDiscountScale = 1f;
+
+        [DataField] public bool RequiresIllegalResearch; // LuaM
 
         /// <summary>
         /// List of categories used for visually sorting lathe recipes in the UI.

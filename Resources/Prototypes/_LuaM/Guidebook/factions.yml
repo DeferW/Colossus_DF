@@ -31,3 +31,20 @@
   name: guide-entry-colossus-precursors
   text: /ServerInfo/_LuaM/Guidebook/Factions/Precursors/Index.xml
   priority: 80
+
+- type: guideEntry
+  id: ColossusSecurityCode
+  name: guide-colossus-security-code
+  text: /ServerInfo/_LuaM/Guidebook/Factions/Coloss/Security.xml
+  children:
+  - ColossusOrders
+
+- type: guideEntry
+  id: ColossusOrders
+  name: guide-colossus-orders
+  text: /ServerInfo/_LuaM/Guidebook/Factions/Coloss/Orders.xml
+
+- type: guideEntry
+  id: ColossusIllegalResearch
+  name: guide-colossus-illegal-research
+  text: /ServerInfo/_LuaM/Guidebook/Activities/IllegalResearch.xml

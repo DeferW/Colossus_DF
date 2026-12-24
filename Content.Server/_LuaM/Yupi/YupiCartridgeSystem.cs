@@ -1,4 +1,6 @@
 using Content.Server._NF.Bank;
+using Content.Shared._LuaM.Trade;
+using Content.Server._LuaM.Trade;
 using Content.Server.CartridgeLoader;
 using Content.Shared._LuaM.Yupi;
 using Content.Shared._Mono.Traits.Physical;
@@ -18,6 +20,8 @@ public sealed partial class YupiCartridgeSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private YupiSystem _yupi = default!;
+
+    [Dependency] private TradeBoardSystem _trade = default!; // LuaM
 
     public override void Initialize()
     {
@@ -42,27 +46,43 @@ public sealed partial class YupiCartridgeSystem : EntitySystem
         if (!TryGetHolder(loader, out var holder) || holder != args.Actor)
             return;
 
-        var result = _yupi.TryTransfer(holder, message.TargetCode, message.Amount, out var target, out var commission, out var received);
+        // LuaM-start
+        Transfer(holder, message.TargetCode, message.Amount);
+        UpdateUi(loader);
+    }
+
+    public bool OpenContracts(EntityUid loader, TradeRequest? request = null)
+    {
+        if (!TryGetHolder(loader, out var holder) || request != null && holder != request.Actor)
+            return false;
+        var state = _trade.Process(holder, request ?? new TradeRequest(TradeAction.Browse), Transfer);
+        _cartridgeLoader.UpdateCartridgeUiState(loader, state);
+        return !state.Rejected;
+    }
+
+    private void Notify(EntityUid user, string message)
+    {
+        var query = Transform(user).ChildEnumerator;
+        while (query.MoveNext(out var uid))
+        {
+            if (!TryComp<CartridgeLoaderComponent>(uid, out var loader) || !_cartridgeLoader.TryGetProgram<YupiCartridgeComponent>(uid, out _, out _, true, loader))
+                continue;
+            _cartridgeLoader.SendNotification(uid, Loc.GetString("yupi-program-name"), message, loader);
+            return;
+        }
+        _popup.PopupEntity(message, user, user);
+    }
+
+    private YupiTransferResult Transfer(EntityUid holder, string code, int amount)
+    {
+        var result = _yupi.TryTransfer(holder, code, amount, out var target, out var commission, out var received);
         if (result == YupiTransferResult.Success)
         {
-            var net = message.Amount - commission;
-            _popup.PopupEntity(Loc.GetString("yupi-transfer-sent",
-                    ("amount", YupiRules.FormatCredits(message.Amount)),
-                    ("code", _yupi.GetOrCreateCode(target)),
-                    ("commission", YupiRules.FormatCredits(commission)),
-                    ("net", YupiRules.FormatCredits(net))),
-                holder,
-                holder);
-
-            var savings = net - received;
-            _popup.PopupEntity(Loc.GetString("yupi-transfer-received",
-                    ("amount", YupiRules.FormatCredits(received)),
-                    ("code", _yupi.GetOrCreateCode(holder)),
-                    ("hasSavings", savings > 0 ? "yes" : "no"),
-                    ("savings", YupiRules.FormatCredits(savings))),
-                target,
-                target);
-
+            Notify(holder, Loc.GetString("yupi-transfer-sent",
+                ("amount", YupiRules.FormatCredits(amount)), ("code", _yupi.GetOrCreateCode(target)),
+                ("commission", YupiRules.FormatCredits(commission)), ("total", YupiRules.FormatCredits(amount + commission))));
+            Notify(target, Loc.GetString("yupi-transfer-received",
+                ("amount", YupiRules.FormatCredits(received)), ("code", _yupi.GetOrCreateCode(holder))));
             RefreshOpenApps(target);
         }
         else
@@ -70,8 +90,9 @@ public sealed partial class YupiCartridgeSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString(GetErrorLoc(result)), holder, holder, PopupType.SmallCaution);
         }
 
-        UpdateUi(loader);
+        return result;
     }
+    // LuaM-end
 
     private void UpdateUi(EntityUid loader)
     {
@@ -97,7 +118,8 @@ public sealed partial class YupiCartridgeSystem : EntitySystem
             }
         }
 
-        _cartridgeLoader.UpdateCartridgeUiState(loader, new YupiUiState(code, balance, lowRateRemaining, nextTransfer));
+        _cartridgeLoader.UpdateCartridgeUiState(loader, new YupiUiState(code, balance, lowRateRemaining, nextTransfer,
+            history: _yupi.History(holder)));
     }
 
     private void RefreshOpenApps(EntityUid holder)
@@ -131,7 +153,7 @@ public sealed partial class YupiCartridgeSystem : EntitySystem
         return false;
     }
 
-    private static string GetErrorLoc(YupiTransferResult result)
+    internal static string GetErrorLoc(YupiTransferResult result)
     {
         return result switch
         {

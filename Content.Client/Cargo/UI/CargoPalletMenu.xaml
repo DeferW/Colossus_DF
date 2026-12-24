@@ -1,9 +1,30 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-            SetSize="300 195"
-            MinSize="300 195"
+            SetSize="330 245"
+            MinSize="330 245"
                       Title="{Loc 'cargo-pallet-console-menu-title'}">
     <BoxContainer Orientation="Vertical" Margin="5">
+        <!-- LuaM-start -->
+        <BoxContainer>
+            <Button Name="SaleTab" Text="{Loc 'contract-sale'}" HorizontalExpand="True"/>
+            <Button Name="BoardTab" Text="{Loc 'contract-board'}" HorizontalExpand="True"/>
+            <Button Name="MineTab" Text="{Loc 'contract-mine'}" HorizontalExpand="True"/>
+        </BoxContainer>
+        <BoxContainer Name="ContractPanel" Orientation="Vertical" Visible="False" VerticalExpand="True">
+            <Label Name="MineHelp" Visible="False" Text="{Loc 'contract-mine-help'}"/>
+            <Label Name="ContractStatus"/>
+            <BoxContainer VerticalExpand="True" SeparationOverride="10">
+                <ScrollContainer HScrollEnabled="False" SetWidth="296">
+                    <BoxContainer Name="Offers" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="5"/>
+                </ScrollContainer>
+                <ScrollContainer HScrollEnabled="False" HorizontalExpand="True">
+                    <BoxContainer Name="Cards" Orientation="Vertical" HorizontalExpand="True"/>
+                </ScrollContainer>
+            </BoxContainer>
+            <Button Name="RefreshBoard" Text="{Loc 'contract-refresh'}"/>
+        </BoxContainer>
+        <BoxContainer Name="SalePanel" Orientation="Vertical">
+        <!-- LuaM-end -->
         <BoxContainer Orientation="Horizontal">
               <Label Text="{Loc 'cargo-pallet-menu-appraisal-label'}"
                      StyleClasses="LabelKeyText" />
@@ -35,7 +56,10 @@
         <Control MinSize="0 5" HorizontalExpand="True"/>
         <Button Name="AppraiseButton"
                 Text="{Loc 'cargo-pallet-appraise-button'}"/>
+        <!-- LuaM -->
+        <Label Name="CrimeWarning" Visible="False" FontColorOverride="#ff806e" Text="{Loc 'crime-sale-warning'}"/>
         <Button Name="SellButton"
                 Text="{Loc 'cargo-pallet-sell-button'}"/>
     </BoxContainer>
+    </BoxContainer> <!-- LuaM -->
 </controls:FancyWindow>

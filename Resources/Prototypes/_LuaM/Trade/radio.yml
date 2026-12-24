@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: LuaMTrade
+  name: chat-radio-luam-trade
+  keycode: 'е'
+  frequency: 1457
+  color: "#E5B864"

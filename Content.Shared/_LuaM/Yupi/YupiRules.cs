@@ -4,15 +4,15 @@ namespace Content.Shared._LuaM.Yupi;
 
 public static class YupiRules
 {
-    public const int LowRateLimit = 250_000;
+    public const int LowRateLimit = 2_000_000;
 
-    public const int LowRatePercent = 3;
+    public const int LowRatePercent = 1;
 
-    public const int HighRatePercent = 10;
+    public const int HighRatePercent = 3;
 
     public static readonly TimeSpan LowRateWindow = TimeSpan.FromMinutes(30);
 
-    public static readonly TimeSpan Cooldown = TimeSpan.FromMinutes(1);
+    public static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(15);
 
     public const int CodeLength = 6;
 

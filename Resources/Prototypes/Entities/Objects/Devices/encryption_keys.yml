@@ -23,6 +23,7 @@
   - type: EncryptionKey
     channels:
     - Common
+    - LuaMTrade # LuaM
     defaultChannel: Common
   - type: Sprite
     sprite: _NF/Objects/Devices/encryption_keys.rsi # Frontier
@@ -224,6 +225,13 @@
   categories: [ DoNotMap ] # Frontier
   description: An encryption key used by... wait... Who is owner of this chip?
   components:
+  # LuaM-start
+  - type: EconomicContraband
+    military: false
+    percent: 30
+  - type: StaticPrice
+    price: 2500
+  # LuaM-end
   - type: EncryptionKey
     channels:
     - Syndicate

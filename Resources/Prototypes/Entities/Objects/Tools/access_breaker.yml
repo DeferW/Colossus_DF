@@ -18,6 +18,13 @@
   id: AccessBreaker
   suffix: Limited
   components:
+  # LuaM-start
+  - type: EconomicContraband
+    military: false
+    percent: 35
+  - type: StaticPrice
+    price: 9000
+  # LuaM-end
   - type: LimitedCharges
     maxCharges: 6
     charges: 6

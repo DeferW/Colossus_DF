@@ -1,4 +1,7 @@
 using System.Linq;
+using Content.Client._LuaM.Trade; // LuaM
+using Content.Shared._LuaM.Trade; // LuaM
+using Robust.Client.UserInterface.Controls; // LuaM
 using Content.Client.UserInterface.Fragments;
 using Content.Shared._NF.BountyContracts;
 using Content.Shared.CartridgeLoader;
@@ -13,6 +16,7 @@ public sealed partial class BountyContractUi : UIFragment
 {
     private BountyContractUiFragment? _fragment;
     private BoundUserInterface? _userInterface;
+    private TradeBoard? _market; // LuaM
     private ProtoId<BountyContractCollectionPrototype>? _lastCollection; // LuaM
     private BoundUserInterfaceState? _lastState = null;
 
@@ -23,7 +27,12 @@ public sealed partial class BountyContractUi : UIFragment
 
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
-        _fragment = new BountyContractUiFragment();
+        // LuaM-start
+        if (_fragment is { Disposed: false } && _userInterface == userInterface)
+            return;
+        _fragment = new BountyContractUiFragment { Orientation = BoxContainer.LayoutOrientation.Vertical };
+        _market = null;
+        // LuaM-end
         _userInterface = userInterface;
         _lastState = null;
         _lastCollection = null; // LuaM
@@ -35,7 +44,18 @@ public sealed partial class BountyContractUi : UIFragment
         if (_fragment == null)
             return;
 
-        if (state is BountyContractListUiState listState)
+        // LuaM-start
+        if (state is TradeState market)
+        {
+            if (_market == null)
+            {
+                UnloadPreviousState();
+                _market = new TradeBoard(SendMessage, () => SendMessage(new TradeRequest(TradeAction.Exit)));
+                _fragment.AddChild(_market);
+            }
+            _market.Apply(market);
+        }
+        else if (state is BountyContractListUiState listState) // LuaM-end
             ShowListState(listState);
         else if (state is BountyContractCreateUiState createState)
             ShowCreateState(createState);
@@ -44,6 +64,7 @@ public sealed partial class BountyContractUi : UIFragment
 
     private void UnloadPreviousState()
     {
+        _market = null; // LuaM
         _fragment?.RemoveAllChildren();
     }
 
@@ -99,6 +120,12 @@ public sealed partial class BountyContractUi : UIFragment
             }
         }
 
+        // LuaM-start
+        var market = new Button { Text = Loc.GetString("trade-open") };
+        market.OnPressed += _ => SendMessage(new TradeRequest(TradeAction.Browse));
+        _fragment?.AddChild(market);
+        tabs.VerticalExpand = true;
+        // LuaM-end
         _fragment?.AddChild(tabs);
         _lastCollection = state.Collection;
     }

@@ -4,6 +4,11 @@
   id: FentanylSolidified
   description: 25u of Fentanyl solidified with Tricordrazine. Worth a lot.
   components:
+  # LuaM-start
+  - type: EconomicContraband
+    military: true
+    percent: 30
+  # LuaM-end
   - type: Sprite
     sprite: _Mono/Objects/Misc/fentanyl.rsi
     state: icon

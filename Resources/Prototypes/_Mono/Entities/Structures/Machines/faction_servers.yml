@@ -171,6 +171,7 @@
   components:
   - type: TechnologyDatabase
     supportedDisciplines:
+    - Contraband # LuaM: debug access without EMAG
     - Industrial
     - Arsenal
     - Experimental

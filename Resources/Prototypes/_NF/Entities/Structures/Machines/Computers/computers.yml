@@ -46,6 +46,11 @@
     energy: 1.6
     color: "#b89f25"
   - type: CargoPalletConsole
+  # LuaM-start
+  - type: GuideHelp
+    guides:
+    - LuaMSupplyContracts
+  # LuaM-end
   - type: ActivatableUI
     key: enum.CargoPalletConsoleUiKey.Sale
   - type: UserInterface

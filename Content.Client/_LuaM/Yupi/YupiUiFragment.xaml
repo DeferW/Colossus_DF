@@ -28,6 +28,9 @@
                     <Label Name="LowRateLabel"/>
                 </BoxContainer>
 
+                <Button Name="HistoryButton" Text="{Loc 'yupi-history'}" Margin="0 6 0 0"/>
+                <BoxContainer Name="HistoryBox" Orientation="Vertical" Visible="False"/>
+                <BoxContainer Name="TransferBox" Orientation="Vertical">
                 <BoxContainer Orientation="Horizontal" Margin="0 10 0 0">
                     <Label Text="{Loc 'yupi-ui-target-code'}" MinWidth="120"/>
                     <LineEdit Name="CodeInput" PlaceHolder="H2U2D8" HorizontalExpand="True"/>
@@ -39,6 +42,7 @@
                 <RichTextLabel Name="CommissionLabel" HorizontalExpand="True"/>
 
                 <Button Name="SendButton" Text="{Loc 'yupi-ui-send'}" Margin="0 5 0 0" Disabled="True"/>
+                </BoxContainer>
             </BoxContainer>
 
             <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" Margin="0 8 0 0">

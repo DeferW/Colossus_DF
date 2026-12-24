@@ -1,0 +1,1313 @@
+- type: supplyContract
+  id: LuaMGGCOrder1
+  name: contract-order-1
+  brief: contract-brief-1
+  client: GGC
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Steel: 1200, Plasteel: 320 }
+  items: { ScrapJetpack: 2 }
+
+- type: supplyContract
+  id: LuaMGGCOrder2
+  name: contract-order-2
+  brief: contract-brief-2
+  client: GGC
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 0
+  industries: [Mmc]
+  goods: { Plasteel: 600, Gold: 400, Bluespace: 16 }
+  items: { CapacitorEconomy2: 10, ScrapIntercom: 4 }
+
+- type: supplyContract
+  id: LuaMGGCOrder3
+  name: contract-order-3
+  brief: contract-brief-3
+  client: GGC
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 2500
+  industries: [Mmc]
+  goods: { Steel: 2600, Plasteel: 900, UraniumDepleted: 24 }
+  items: { ArmorPlateHeat: 10, ElectromagnetEconomy3: 5, Asm220TorpedoLOSAT: 16 }
+
+- type: supplyContract
+  id: LuaMGGCOrder4
+  name: contract-order-4
+  brief: contract-brief-4
+  client: GGC
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 4500
+  industries: [Mmc]
+  goods: { Steel: 4200, Plasteel: 1500, Bluespace: 60, UraniumDepleted: 32 }
+  items: { MicroprocessorEconomy3: 8, ArmorPlatePierce: 12, SandboxHEMissile: 30, MediumMechCoilgun: 18 }
+
+- type: supplyContract
+  id: LuaMGGCOrder5
+  name: contract-order-5
+  brief: contract-brief-5
+  client: GGC
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 1250
+  industries: [Mmc]
+  goods: { Plasteel: 1200, Diamond: 40 }
+  items: { MonolithicCrystalLarge: 2, CapacitorEconomy3: 8, ClothingBackpackDroneLootT22: 3, Asm220TorpedoLOSAT: 20 }
+
+- type: supplyContract
+  id: LuaMMeowOrder6
+  name: contract-order-6
+  brief: contract-brief-6
+  client: Meow
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 1400
+  items: { WeaponShotgunEnforcer: 8, ArmorPlateBlunt_Slash: 12, ScrapIntercom: 1 }
+
+- type: supplyContract
+  id: LuaMMeowOrder7
+  name: contract-order-7
+  brief: contract-brief-7
+  client: Meow
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 4400
+  goods: { GoliathHide: 6 }
+  items: { WeaponSubMachineGunAtreides: 6, WeaponEnergyRevolver: 6, ArmorPlatePierce: 8 }
+
+- type: supplyContract
+  id: LuaMMeowOrder8
+  name: contract-order-8
+  brief: contract-brief-8
+  client: Meow
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 8500
+  industries: [Union, Colossus]
+  items: { WeaponSubMachineGunC20r: 8, WeaponShotgunEnforcer: 10, ArmorPlatePierce: 12, ScrapIntercom: 4, WeaponDP29: 12, ClothingHeadHardsuitM92x: 10 }
+
+- type: supplyContract
+  id: LuaMMeowOrder9
+  name: contract-order-9
+  brief: contract-brief-9
+  client: Meow
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 5000
+  industries: [Union, Colossus]
+  goods: { GoliathHide: 10 }
+  items: { WeaponRifleAk: 8, WeaponPistolAnaconda: 8, ArmorPlateHeat: 10, WeaponRifleAK12: 15, ClothingHeadHardsuitM92x: 10 }
+
+- type: supplyContract
+  id: LuaMMeowOrder10
+  name: contract-order-10
+  brief: contract-brief-10
+  client: Meow
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 11250
+  industries: [Union, Colossus, Tsf]
+  items: { WeaponRifleLecter: 12, WeaponSubMachineGunDrozd: 10, WeaponEnergyRevolver: 8, ArmorPlatePierce: 16, ArmorPlateHeat: 12, ClothingOuterHardsuitM93: 8, ClothingOuterHardsuitViperGroupShield: 10, AutosurgeonSandevistanTSFFlatpack: 4 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder11
+  name: contract-order-11
+  brief: contract-brief-11
+  client: DrakeIndustries
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Steel: 1800, Glass: 1000 }
+  items: { ScrapIntercom: 3 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder12
+  name: contract-order-12
+  brief: contract-brief-12
+  client: DrakeIndustries
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Glass: 1400, ArtifactFragment: 12, Plastic: 500 }
+  items: { ScrapCamera: 3 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder13
+  name: contract-order-13
+  brief: contract-brief-13
+  client: DrakeIndustries
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1250
+  goods: { Steel: 2200, Gold: 600, Glass: 1000 }
+  items: { ScrapCamera: 3, ArmorPlateHeat: 8 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder14
+  name: contract-order-14
+  brief: contract-brief-14
+  client: DrakeIndustries
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 0
+  goods: { Silver: 600, Gold: 500, Diamond: 16, ArtifactFragment: 20, MonolithicCrystalSmall: 2 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder15
+  name: contract-order-15
+  brief: contract-brief-15
+  client: DrakeIndustries
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 3000
+  goods: { Steel: 3200, Glass: 1800, Plastic: 1000, Bluespace: 48 }
+  items: { ScrapJetpack: 3, ArmorPlateHeat: 8, MediumMechDMR: 18 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder16
+  name: contract-order-16
+  brief: contract-brief-16
+  client: SteelHammerManufacturing
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 750
+  goods: { Plasteel: 420, GoliathHide: 3 }
+  items: { ArmorPlateBlunt_Slash: 12 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder17
+  name: contract-order-17
+  brief: contract-brief-17
+  client: SteelHammerManufacturing
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 750
+  goods: { Steel: 1800, Plasteel: 600, GoliathHide: 10 }
+  items: { ArmorPlatePierce: 8 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder18
+  name: contract-order-18
+  brief: contract-brief-18
+  client: SteelHammerManufacturing
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 5000
+  industries: [Mmc]
+  goods: { Plasteel: 1000, Glass: 1600, UraniumDepleted: 26 }
+  items: { ArmorPlateHeat: 12, CapacitorEconomy2: 10, PlasmaReactorFuelRod: 60, UraniumGlassReactorFuelRod: 45 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder19
+  name: contract-order-19
+  brief: contract-brief-19
+  client: SteelHammerManufacturing
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 2500
+  industries: [Mmc, Colossus]
+  goods: { Steel: 5000, Plasteel: 2000, Diamond: 60, GoliathHide: 16 }
+  items: { ArmorPlatePierce: 18, ElectromagnetEconomy3: 6, ClothingOuterHardsuitM93: 8 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder20
+  name: contract-order-20
+  brief: contract-brief-20
+  client: HarmonyMedicalEnterprises
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { LuaMProduceFoodGalaxythistle: 15 }
+  items: { LauncherSyringe: 10 }
+  medicines: { Bicaridine: 3, Dermaline: 3 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder21
+  name: contract-order-21
+  brief: contract-brief-21
+  client: HarmonyMedicalEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 750
+  goods: { LuaMProduceFoodAmbrosiaDeus: 12, LuaMProduceFoodBloodTomato: 16, GoliathHide: 6 }
+  items: { ScrapMedkit: 3, BasicCyberneticLiver: 8 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder22
+  name: contract-order-22
+  brief: contract-brief-22
+  client: HarmonyMedicalEnterprises
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 2250
+  goods: { LuaMProduceDeathNettle: 12, LuaMProduceFoodGoldenApple: 12, LuaMProduceFoodGatfruit: 2, SpaceCarpTooth: 20, SharkMinnowTooth: 10, ArtifactFragment: 36 }
+  items: { MedicalCyberneticEyes: 20, BasicCyberneticLungs: 10 }
+  anomalyCores: 2
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder23
+  name: contract-order-23
+  brief: contract-brief-23
+  client: HarmonyMedicalEnterprises
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 5000
+  industries: [Mmc]
+  goods: { LuaMProduceFoodAnomalyBerry: 8, LuaMProduceFoodAmbrosiaDeus: 16, LuaMProduceFoodBlueTomato: 20, ArtifactFragment: 50 }
+  items: { BasicCyberneticHeart: 20, AutosurgeonAdvHeartMMCFlatpack: 3 }
+  anomalyCores: 5
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder24
+  name: contract-order-24
+  brief: contract-brief-24
+  client: HorizonEnergy
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Plasma: 600, Glass: 600 }
+  items: { ScrapCamera: 3 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder25
+  name: contract-order-25
+  brief: contract-brief-25
+  client: HorizonEnergy
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 5000
+  goods: { UraniumDepleted: 16, Plasteel: 500 }
+  items: { ArmorPlateHeat: 10, ScrapIntercom: 3, UraniumGlassReactorFuelRod: 18 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder26
+  name: contract-order-26
+  brief: contract-brief-26
+  client: HorizonEnergy
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 3750
+  industries: [Mmc]
+  goods: { UraniumDepleted: 24, UraniumFissile: 1, Plasma: 600, Bluespace: 36 }
+  items: { MonolithicCrystalMedium: 2, CapacitorEconomy3: 5, UraniumReactorFuelRod: 16 }
+
+- type: supplyContract
+  id: LuaMMMCOrder27
+  name: contract-order-27
+  brief: contract-brief-27
+  client: MMC
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1000
+  industries: [Mmc]
+  goods: { Gold: 500, Silver: 500 }
+  items: { MicroprocessorEconomy2: 10, ScrapPAI: 3, AiCoreElectronics: 10 }
+
+- type: supplyContract
+  id: LuaMMMCOrder28
+  name: contract-order-28
+  brief: contract-brief-28
+  client: MMC
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 0
+  industries: [Mmc]
+  goods: { Bluespace: 40 }
+  items: { ClothingBackpackDroneLootT22: 3, MicroprocessorEconomy3: 6, CapacitorEconomy3: 4 }
+
+- type: supplyContract
+  id: LuaMMMCOrder29
+  name: contract-order-29
+  brief: contract-brief-29
+  client: MMC
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 0
+  industries: [Mmc]
+  goods: { Diamond: 30, Bluespace: 48, ArtifactFragment: 40 }
+  items: { ElectromagnetEconomy3: 5 }
+  anomalyCores: 3
+
+- type: supplyContract
+  id: LuaMMMCOrder30
+  name: contract-order-30
+  brief: contract-brief-30
+  client: MMC
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 0
+  industries: [Mmc]
+  goods: { MonolithicCrystalSmall: 4, Bluespace: 60 }
+  items: { ClothingBackpackDroneLootT22: 6, MicroprocessorEconomy3: 10, CapacitorEconomy3: 8 }
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder31
+  name: contract-order-31
+  brief: contract-brief-31
+  client: DarkMatterEnterprises
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { ArtifactFragment: 10, Diamond: 6 }
+  items: { ScrapPAI: 3 }
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder32
+  name: contract-order-32
+  brief: contract-brief-32
+  client: DarkMatterEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 0
+  goods: { ArtifactFragment: 24, Diamond: 12, MonolithicCrystalSmall: 2 }
+  anomalyCores: 1
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder33
+  name: contract-order-33
+  brief: contract-brief-33
+  client: DarkMatterEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 0
+  goods: { ArtifactFragment: 20, LuaMProduceFoodLaughinPeaPod: 16, LuaMProduceFoodBlueTomato: 16, LuaMProduceFoodAnomalyBerry: 6 }
+  anomalyCores: 1
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder34
+  name: contract-order-34
+  brief: contract-brief-34
+  client: DarkMatterEnterprises
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 0
+  goods: { ArtifactFragment: 40, LuaMProduceFoodAnomalyBerry: 6, Bluespace: 40 }
+  items: { MonolithicCrystalMedium: 3 }
+  anomalyCores: 3
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder35
+  name: contract-order-35
+  brief: contract-brief-35
+  client: DarkMatterEnterprises
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 0
+  goods: { ArtifactFragment: 60, Bluespace: 70, Diamond: 60 }
+  items: { MonolithicCrystalLarge: 4, ClothingBackpackDroneLootT22: 3 }
+  anomalyCores: 5
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder36
+  name: contract-order-36
+  brief: contract-brief-36
+  client: blackhawkpmc
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 2750
+  industries: [Tsf]
+  items: { WeaponSubMachineGunWt550: 10, ArmorPlateSpeed: 10, ScrapJetpack: 3, ThermalCyberneticEyes: 8 }
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder37
+  name: contract-order-37
+  brief: contract-brief-37
+  client: blackhawkpmc
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 10500
+  industries: [Union, Colossus]
+  items: { WeaponRifleLecter: 10, WeaponSubMachineGunAtreides: 8, ArmorPlatePierce: 12, ScrapCamera: 3, WeaponDP29: 14, ClothingHeadHardsuitM92x: 8 }
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder38
+  name: contract-order-38
+  brief: contract-brief-38
+  client: blackhawkpmc
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 8750
+  industries: [Union, Colossus]
+  goods: { GoliathHide: 14 }
+  items: { WeaponSubMachineGunC20r: 12, WeaponRifleAk: 12, WeaponShotgunEnforcer: 10, ArmorPlateSpeed: 16, ArmorPlateHeat: 14, ClothingOuterHardsuitViperGroupShield: 10, UllmanWeaponPulseSniper: 6, ClothingHeadHardsuitM92x: 10 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder39
+  name: contract-order-39
+  brief: contract-brief-39
+  client: CivilDefenseMilita
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 1600
+  goods: { GoliathHide: 3 }
+  items: { WeaponEnergyRevolver: 6, ArmorPlateBlunt_Slash: 10 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder40
+  name: contract-order-40
+  brief: contract-brief-40
+  client: CivilDefenseMilita
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 3250
+  industries: [Colossus]
+  items: { WeaponShotgunEnforcer: 10, WeaponSubMachineGunWt550: 8, ArmorPlateBlunt_Slash: 16, ScrapIntercom: 3, ClothingHeadHardsuitM92x: 4 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder41
+  name: contract-order-41
+  brief: contract-brief-41
+  client: DrakeIndustries
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 750
+  goods: { Plastic: 600 }
+  items: { AdvMopItem: 60, ScrapIntercom: 2 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder42
+  name: contract-order-42
+  brief: contract-brief-42
+  client: HarmonyMedicalEnterprises
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 1000
+  goods: { Diamond: 4 }
+  items: { BasicCyberneticEyes: 15, ScrapCamera: 2 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder43
+  name: contract-order-43
+  brief: contract-brief-43
+  client: HorizonEnergy
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Glass: 600 }
+  items: { CerenkiteReactorFuelRod: 16, ScrapPAI: 2 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder44
+  name: contract-order-44
+  brief: contract-brief-44
+  client: SteelHammerManufacturing
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { Steel: 900, Plasteel: 300, ArtifactFragment: 10 }
+  items: { ScrapCamera: 2 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder45
+  name: contract-order-45
+  brief: contract-brief-45
+  client: CivilDefenseMilita
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 1000
+  goods: { LuaMProduceFoodGalaxythistle: 10 }
+  items: { MedicalCyberneticEyes: 10, LauncherSyringe: 12 }
+
+- type: supplyContract
+  id: LuaMMMCOrder46
+  name: contract-order-46
+  brief: contract-brief-46
+  client: MMC
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  industries: [Mmc]
+  goods: { Silver: 400, Gold: 300 }
+  items: { MicroprocessorEconomy2: 6, ScrapPAI: 2 }
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder47
+  name: contract-order-47
+  brief: contract-brief-47
+  client: DarkMatterEnterprises
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 0
+  goods: { LuaMProduceFoodBlueTomato: 12, LuaMProduceFoodLaughinPeaPod: 10, ArtifactFragment: 12, SharkMinnowTooth: 8 }
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder48
+  name: contract-order-48
+  brief: contract-brief-48
+  client: blackhawkpmc
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 750
+  items: { WeaponSubMachineGunWt550: 6, ArmorPlateBlunt_Slash: 10, ScrapCamera: 2 }
+
+- type: supplyContract
+  id: LuaMGGCOrder49
+  name: contract-order-49
+  brief: contract-brief-49
+  client: GGC
+  tier: Small
+  publication: 15
+  minutes: 15
+  premium: 30
+  deposit: 0
+  minPlayers: 0
+  logistics: 1500
+  research: 1250
+  goods: { Glass: 800, Plastic: 600 }
+  items: { ScrapJetpack: 3, ArmorPlateHeat: 3 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder50
+  name: contract-order-50
+  brief: contract-brief-50
+  client: HarmonyMedicalEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1000
+  goods: { LuaMProduceFoodGalaxythistle: 20 }
+  items: { LauncherSyringe: 25, MedicalCyberneticEyes: 18 }
+  medicines: { Bicaridine: 5, Dermaline: 5 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder51
+  name: contract-order-51
+  brief: contract-brief-51
+  client: CivilDefenseMilita
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1500
+  goods: { GoliathHide: 8 }
+  items: { WeaponShotgunEnforcer: 12, ArmorPlatePierce: 10 }
+  medicines: { DexalinPlus: 3, Omnizine: 1 }
+
+- type: supplyContract
+  id: LuaMGGCOrder52
+  name: contract-order-52
+  brief: contract-brief-52
+  client: GGC
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 3250
+  items: { LightFighterOrdinanceQuasarItem: 32, Asm220TorpedoLOSAT: 12, ScrapCamera: 3 }
+
+- type: supplyContract
+  id: LuaMMeowOrder53
+  name: contract-order-53
+  brief: contract-brief-53
+  client: Meow
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 7750
+  industries: [Union, Colossus]
+  items: { WeaponSubMachineGunKedr: 18, WeaponDP29: 8, ClothingHeadHardsuitM92x: 5, ArmorPlateBlunt_Slash: 14 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder54
+  name: contract-order-54
+  brief: contract-brief-54
+  client: DrakeIndustries
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1000
+  goods: { Bluespace: 14 }
+  items: { AiCoreElectronics: 10, ScrapIntercom: 3 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder55
+  name: contract-order-55
+  brief: contract-brief-55
+  client: SteelHammerManufacturing
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1750
+  goods: { Plasteel: 600 }
+  items: { MediumMechDMR: 12, MediumMechCoilgun: 10, ScrapJetpack: 2 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder56
+  name: contract-order-56
+  brief: contract-brief-56
+  client: HarmonyMedicalEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1250
+  goods: { LuaMProduceFoodAmbrosiaDeus: 10, SharkMinnowTooth: 8 }
+  items: { BasicCyberneticLungs: 8, BasicCyberneticHeart: 6 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder57
+  name: contract-order-57
+  brief: contract-brief-57
+  client: HorizonEnergy
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 3750
+  items: { PlasmaReactorFuelRod: 36, UraniumGlassReactorFuelRod: 24, CerenkiteReactorFuelRod: 16, ScrapIntercom: 4 }
+
+- type: supplyContract
+  id: LuaMMMCOrder58
+  name: contract-order-58
+  brief: contract-brief-58
+  client: MMC
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 3500
+  industries: [Mmc]
+  items: { AutosurgeonHumanityChipMk3Flatpack: 3, MedicalCyberneticEyes: 12, ScrapPAI: 3 }
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder59
+  name: contract-order-59
+  brief: contract-brief-59
+  client: DarkMatterEnterprises
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 1000
+  goods: { ArtifactFragment: 20, LuaMProduceDeathNettle: 8 }
+  items: { BasicCyberneticEyes: 12 }
+  anomalyCores: 2
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder60
+  name: contract-order-60
+  brief: contract-brief-60
+  client: blackhawkpmc
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 4000
+  industries: [Tsf]
+  items: { ThermalCyberneticEyes: 14, ClothingOuterHardsuitUIEnforcer: 4, ScrapCamera: 3 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder61
+  name: contract-order-61
+  brief: contract-brief-61
+  client: CivilDefenseMilita
+  tier: Medium
+  publication: 15
+  minutes: 25
+  premium: 32
+  deposit: 10
+  minPlayers: 0
+  logistics: 5000
+  research: 3750
+  industries: [Colossus]
+  items: { ClothingHeadHardsuitM92x: 6, WeaponEnergyRevolver: 12, ArmorPlatePierce: 6, ScrapIntercom: 3 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder62
+  name: contract-order-62
+  brief: contract-brief-62
+  client: HorizonEnergy
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 5000
+  industries: [Mmc]
+  items: { UraniumReactorFuelRod: 20, PlasmaReactorFuelRod: 40, UraniumGlassReactorFuelRod: 30, CapacitorEconomy3: 6, ArmorPlateHeat: 12 }
+  medicines: { Dylovene: 5 }
+
+- type: supplyContract
+  id: LuaMMeowOrder63
+  name: contract-order-63
+  brief: contract-brief-63
+  client: Meow
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6250
+  industries: [Mmc, Union, Colossus]
+  items: { WeaponRifleAK12: 16, ClothingOuterHardsuitM93: 6, AutosurgeonHumanityChipMk3Flatpack: 4, ArmorPlatePierce: 15 }
+  medicines: { Dermaline: 5 }
+
+- type: supplyContract
+  id: LuaMGGCOrder64
+  name: contract-order-64
+  brief: contract-brief-64
+  client: GGC
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6500
+  industries: [Mmc]
+  items: { Asm220TorpedoLOSAT: 24, LightFighterOrdinanceQuasarItem: 40, SandboxHEMissile: 12, MicroprocessorEconomy3: 6, ArmorPlateHeat: 8 }
+
+- type: supplyContract
+  id: LuaMDrakeIndustriesOrder65
+  name: contract-order-65
+  brief: contract-brief-65
+  client: DrakeIndustries
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 1000
+  industries: [Mmc]
+  goods: { Bluespace: 36, Steel: 2000 }
+  items: { AiCoreElectronics: 18, MicroprocessorEconomy2: 10, ScrapCamera: 4 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder66
+  name: contract-order-66
+  brief: contract-brief-66
+  client: SteelHammerManufacturing
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 3000
+  industries: [Mmc]
+  goods: { Plasteel: 800 }
+  items: { MediumMechCoilgun: 20, MediumMechDMR: 20, Asm220TorpedoLOSAT: 16, ElectromagnetEconomy3: 4 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder67
+  name: contract-order-67
+  brief: contract-brief-67
+  client: HarmonyMedicalEnterprises
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6000
+  industries: [Mmc]
+  goods: { LuaMProduceFoodGalaxythistle: 20 }
+  items: { AutosurgeonSandevistanMieyoFlatpack: 1, MedicalCyberneticEyes: 20, BasicCyberneticHeart: 10 }
+  anomalyCores: 1
+
+- type: supplyContract
+  id: LuaMMMCOrder68
+  name: contract-order-68
+  brief: contract-brief-68
+  client: MMC
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 7000
+  industries: [Mmc]
+  goods: { ArtifactFragment: 30 }
+  items: { AutosurgeonAdvHeartMMCFlatpack: 2, AutosurgeonHumanityChipMk3Flatpack: 4, BasicCyberneticLiver: 10 }
+
+- type: supplyContract
+  id: LuaMDarkMatterEnterprisesOrder69
+  name: contract-order-69
+  brief: contract-brief-69
+  client: DarkMatterEnterprises
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 1000
+  goods: { ArtifactFragment: 32 }
+  items: { AiCoreElectronics: 14, ClothingBackpackDroneLootT22: 3, ScrapPAI: 3 }
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder70
+  name: contract-order-70
+  brief: contract-brief-70
+  client: blackhawkpmc
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6250
+  industries: [Pdv, Union, Colossus]
+  items: { ClothingOuterHardsuitJuggernaut: 5, WeaponSubMachineGunKedr: 20, ClothingHeadHardsuitM92x: 8, ArmorPlateHeat: 12 }
+
+- type: supplyContract
+  id: LuaMCivilDefenseMilitaOrder71
+  name: contract-order-71
+  brief: contract-brief-71
+  client: CivilDefenseMilita
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 7000
+  industries: [Union, Colossus]
+  goods: { GoliathHide: 10 }
+  items: { ClothingOuterHardsuitM93: 6, WeaponDP29: 12, ArmorPlateSpeed: 14 }
+
+- type: supplyContract
+  id: LuaMHorizonEnergyOrder72
+  name: contract-order-72
+  brief: contract-brief-72
+  client: HorizonEnergy
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 2500
+  goods: { Diamond: 20 }
+  items: { PlutoniumReactorFuelRod: 12, BananiumReactorFuelRod: 12, CerenkiteReactorFuelRod: 24 }
+  anomalyCores: 2
+
+- type: supplyContract
+  id: LuaMMeowOrder73
+  name: contract-order-73
+  brief: contract-brief-73
+  client: Meow
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6250
+  industries: [Union]
+  items: { UllmanWeaponPulseRifle: 6, ClothingOuterHardsuitUIEnforcer: 6, ClothingOuterHardsuitViperGroupShield: 5, ScrapJetpack: 4 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder74
+  name: contract-order-74
+  brief: contract-brief-74
+  client: HarmonyMedicalEnterprises
+  tier: Large
+  publication: 20
+  minutes: 40
+  premium: 35
+  deposit: 15
+  minPlayers: 5
+  logistics: 12500
+  research: 6000
+  industries: [Tsf]
+  goods: { LuaMProduceFoodAmbrosiaDeus: 18, GoliathHide: 10 }
+  items: { AutosurgeonSandevistanTSFFlatpack: 4, ThermalCyberneticEyes: 10, BasicCyberneticLiver: 8 }
+
+- type: supplyContract
+  id: LuaMGGCOrder75
+  name: contract-order-75
+  brief: contract-brief-75
+  client: GGC
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 10750
+  industries: [Mmc, Colossus]
+  goods: { Bluespace: 60 }
+  items: { CharonSubnuclearSlugAmmo: 8, Asm220TorpedoLOSAT: 25, UraniumReactorFuelRod: 24, ElectromagnetEconomy3: 10, ClothingHeadHardsuitM92x: 10 }
+
+- type: supplyContract
+  id: LuaMMeowOrder76
+  name: contract-order-76
+  brief: contract-brief-76
+  client: Meow
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 15750
+  industries: [Mmc, Union, Colossus, Tsf]
+  items: { WeaponRifleAK12: 25, WeaponDP29: 12, ClothingOuterHardsuitM93: 8, AutosurgeonSandevistanTSFFlatpack: 5, AutosurgeonAdvHeartMMCFlatpack: 3, ArmorPlateHeat: 20 }
+
+- type: supplyContract
+  id: LuaMHarmonyMedicalEnterprisesOrder77
+  name: contract-order-77
+  brief: contract-brief-77
+  client: HarmonyMedicalEnterprises
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 3750
+  industries: [Mmc]
+  goods: { ArtifactFragment: 56, LuaMProduceFoodAnomalyBerry: 10 }
+  items: { BasicCyberneticHeart: 18, AutosurgeonHumanityChipMk3Flatpack: 5, BasicCyberneticLungs: 16 }
+  medicines: { Omnizine: 3, DexalinPlus: 4 }
+  anomalyCores: 5
+
+- type: supplyContract
+  id: LuaMblackhawkpmcOrder78
+  name: contract-order-78
+  brief: contract-brief-78
+  client: blackhawkpmc
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 10750
+  industries: [Union, Colossus]
+  goods: { GoliathHide: 12 }
+  items: { ClothingOuterHardsuitUIEnforcerMKII: 7, UllmanWeaponPulseSniper: 6, UllmanWeaponPulseRifle: 6, WeaponDP29: 16, ClothingHeadHardsuitM92x: 10 }
+
+- type: supplyContract
+  id: LuaMMMCOrder79
+  name: contract-order-79
+  brief: contract-brief-79
+  client: MMC
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 8500
+  industries: [Mmc, Tsf]
+  items: { ClothingBackpackDroneLootT22: 4, AutosurgeonSandevistanMieyoFlatpack: 2, AutosurgeonSandevistanTSFFlatpack: 3, AiCoreElectronics: 14, MicroprocessorEconomy3: 8, MonolithicCrystalLarge: 2 }
+
+- type: supplyContract
+  id: LuaMSteelHammerManufacturingOrder80
+  name: contract-order-80
+  brief: contract-brief-80
+  client: SteelHammerManufacturing
+  tier: Bulk
+  publication: 25
+  minutes: 60
+  premium: 38
+  deposit: 20
+  minPlayers: 12
+  logistics: 25000
+  research: 8000
+  industries: [Pdv, Union, Colossus]
+  goods: { Plasteel: 1600 }
+  items: { ClothingOuterHardsuitJuggernaut: 6, ClothingOuterHardsuitViperGroupShield: 10, ClothingOuterHardsuitM93: 8, MediumMechCoilgun: 24, MediumMechDMR: 20, ArmorPlateHeat: 12 }

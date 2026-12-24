@@ -1,0 +1,77 @@
+- type: entity
+  parent: BaseComputer
+  id: ComputerCrimeControl
+  name: sector economic security console
+  components:
+  - type: CrimeConsole
+  - type: AccessReader
+    access:
+    - [ ColossusSecurity ]
+    - [ ColossusCommand ]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CrimeUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CrimeUiKey.Key:
+        type: CrimeBoundUserInterface
+  - type: GuideHelp
+    guides: [ ColossusSecurityCode ]
+
+- type: entity
+  parent: [ BaseItem, PowerCellSlotSmallItem ]
+  id: ResearchDetector
+  name: illicit research detector
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Research/anomalylocator.rsi
+    layers:
+    - state: icon
+    - state: screen
+      shader: unshaded
+      visible: false
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemToggle
+  - type: ResearchDetector
+  - type: PowerCellDraw
+    drawRate: 1
+    useRate: 0
+  - type: ToggleCellDraw
+  - type: GuideHelp
+    guides: [ ColossusIllegalResearch ]
+
+- type: listing
+  id: UplinkColossusResearchDetector
+  productEntity: ResearchDetector
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusEquipment ]
+
+- type: listing
+  id: UplinkSecurityResearchDetector
+  productEntity: ResearchDetector
+  cost: { FederationMilitaryCredit: 3 }
+  categories: [ UplinkSecurityUtility ]
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookColossusSOP
+  name: Colossus security service regulations
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#233454"
+    - state: decor_mono_middle_segmented_top
+      color: "#e3bd70"
+    - state: decor_mono_middle_segmented_bottom
+      color: "#e3bd70"
+  - type: GuideHelp
+    guides: [ ColossusSecurityCode ]

@@ -249,6 +249,7 @@
     dynamicPacks:
     - AdvancedTools
     - ScienceEquipment
+    - IllegalBatches # LuaM
     - ScienceExplosives
     - ScienceClothing
     - PowerCells

@@ -246,6 +246,7 @@ public sealed partial class GuideNavigationUI : BoxContainer, IDocumentTag
         var dummy = _entities.SpawnEntity("ResearchAndDevelopmentServerDebug", MapCoordinates.Nullspace);
         _dummies.Add(dummy);
         var supported = _entities.System<GuidebookCatalogClientSystem>().Catalog?.ResearchDisciplines.ToHashSet() ?? new HashSet<string>();
+        supported.Add("Contraband"); // LuaM: hidden on ordinary maps until a server is compromised
         var window = new FancyResearchConsoleMenu { GuidebookReadOnly = true, GuidebookDisciplines = supported };
         _window = window;
         window.Title = "Учебный РНД — ветки и карточки";

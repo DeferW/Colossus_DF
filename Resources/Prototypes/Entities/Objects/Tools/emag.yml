@@ -18,5 +18,12 @@
   id: Emag
   suffix: Limited
   components:
+  # LuaM-start
+  - type: EconomicContraband
+    military: false
+    percent: 40
+  - type: StaticPrice
+    price: 12000
+  # LuaM-end
   - type: LimitedCharges
   - type: AutoRecharge

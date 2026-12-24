@@ -1,0 +1,557 @@
+- type: techDiscipline
+  id: Contraband
+  name: research-discipline-contraband
+  uiName: research-discipline-contraband
+  color: "#86293d"
+  icon:
+    sprite: Interface/Misc/research_disciplines.rsi
+    state: arsenal
+  tierPrerequisites:
+    1: 0
+    2: 0
+    3: 0
+
+- type: technology
+  id: IllegalResearchRoot
+  name: research-illegal-root
+  entityIcon: Emag
+  discipline: Contraband
+  tier: 1
+  cost: 7500
+  position: 5, 1
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchMirage
+  name: illicit shipment (Mirage)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: mirage
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 35000
+  - type: EconomicContraband
+    military: false
+    percent: 25
+
+- type: latheRecipe
+  id: IllegalBatchMirage
+  result: IllegalBatchMirage
+  completetime: 105
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 2000
+    Glass: 4000
+    Plastic: 1000
+    Plasma: 1500
+
+- type: technology
+  id: IllegalBatchMirage
+  name: research-illegal-mirage
+  entityIcon: IllegalBatchMirage
+  discipline: Contraband
+  tier: 1
+  cost: 8500
+  position: 2, 3
+  technologyPrerequisites:
+  - IllegalResearchRoot
+  recipeUnlocks:
+  - IllegalBatchMirage
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchEuphoria
+  name: illicit shipment (Euphoria)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: euphoria
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 80000
+  - type: EconomicContraband
+    military: false
+    percent: 30
+
+- type: latheRecipe
+  id: IllegalBatchEuphoria
+  result: IllegalBatchEuphoria
+  completetime: 175
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 3000
+    Glass: 6000
+    Plastic: 2500
+    Silver: 2000
+    Plasma: 3500
+    Diamond: 100
+
+- type: technology
+  id: IllegalBatchEuphoria
+  name: research-illegal-euphoria
+  entityIcon: IllegalBatchEuphoria
+  discipline: Contraband
+  tier: 2
+  cost: 16000
+  position: 2, 5
+  technologyPrerequisites:
+  - IllegalBatchMirage
+  recipeUnlocks:
+  - IllegalBatchEuphoria
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchOblivion
+  name: illicit shipment (Oblivion)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: oblivion
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 160000
+  - type: EconomicContraband
+    military: false
+    percent: 35
+
+- type: latheRecipe
+  id: IllegalBatchOblivion
+  result: IllegalBatchOblivion
+  completetime: 275
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 6000
+    Glass: 9000
+    Plastic: 5000
+    Gold: 2000
+    Silver: 3500
+    Plasma: 6000
+    Diamond: 300
+
+- type: technology
+  id: IllegalBatchOblivion
+  name: research-illegal-oblivion
+  entityIcon: IllegalBatchOblivion
+  discipline: Contraband
+  tier: 3
+  cost: 26000
+  position: 2, 7
+  technologyPrerequisites:
+  - IllegalBatchEuphoria
+  recipeUnlocks:
+  - IllegalBatchOblivion
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchCards
+  name: illicit shipment (Cards)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: cards
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 45000
+  - type: EconomicContraband
+    military: false
+    percent: 25
+
+- type: latheRecipe
+  id: IllegalBatchCards
+  result: IllegalBatchCards
+  completetime: 130
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 3000
+    Glass: 2000
+    Plastic: 4000
+    Gold: 1500
+    Silver: 1500
+
+- type: technology
+  id: IllegalBatchCards
+  name: research-illegal-cards
+  entityIcon: IllegalBatchCards
+  discipline: Contraband
+  tier: 1
+  cost: 8500
+  position: 4, 3
+  technologyPrerequisites:
+  - IllegalResearchRoot
+  recipeUnlocks:
+  - IllegalBatchCards
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchSpoofer
+  name: illicit shipment (Spoofer)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: spoofer
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 110000
+  - type: EconomicContraband
+    military: false
+    percent: 35
+
+- type: latheRecipe
+  id: IllegalBatchSpoofer
+  result: IllegalBatchSpoofer
+  completetime: 225
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 8000
+    Glass: 4000
+    Plastic: 3500
+    Gold: 4000
+    Silver: 3500
+    Plasma: 2000
+    Diamond: 200
+
+- type: technology
+  id: IllegalBatchSpoofer
+  name: research-illegal-spoofer
+  entityIcon: IllegalBatchSpoofer
+  discipline: Contraband
+  tier: 2
+  cost: 16000
+  position: 4, 5
+  technologyPrerequisites:
+  - IllegalBatchCards
+  recipeUnlocks:
+  - IllegalBatchSpoofer
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchCipher
+  name: illicit shipment (Cipher)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: cipher
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 200000
+  - type: EconomicContraband
+    military: false
+    percent: 40
+
+- type: latheRecipe
+  id: IllegalBatchCipher
+  result: IllegalBatchCipher
+  completetime: 320
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 12000
+    Glass: 6000
+    Plastic: 5000
+    Gold: 7000
+    Silver: 5000
+    Plasma: 4000
+    Diamond: 400
+
+- type: technology
+  id: IllegalBatchCipher
+  name: research-illegal-cipher
+  entityIcon: IllegalBatchCipher
+  discipline: Contraband
+  tier: 3
+  cost: 26000
+  position: 4, 7
+  technologyPrerequisites:
+  - IllegalBatchSpoofer
+  recipeUnlocks:
+  - IllegalBatchCipher
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchNeural
+  name: illicit shipment (Neural)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: neural
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 75000
+  - type: EconomicContraband
+    military: false
+    percent: 30
+
+- type: latheRecipe
+  id: IllegalBatchNeural
+  result: IllegalBatchNeural
+  completetime: 195
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 2000
+    Glass: 4000
+    Plastic: 5000
+    Gold: 3000
+    Silver: 4000
+    Diamond: 100
+
+- type: technology
+  id: IllegalBatchNeural
+  name: research-illegal-neural
+  entityIcon: IllegalBatchNeural
+  discipline: Contraband
+  tier: 1
+  cost: 8500
+  position: 6, 3
+  technologyPrerequisites:
+  - IllegalResearchRoot
+  recipeUnlocks:
+  - IllegalBatchNeural
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchImplants
+  name: illicit shipment (Implants)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: implants
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 160000
+  - type: EconomicContraband
+    military: false
+    percent: 40
+
+- type: latheRecipe
+  id: IllegalBatchImplants
+  result: IllegalBatchImplants
+  completetime: 295
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 5000
+    Glass: 6000
+    Plastic: 8000
+    Gold: 5500
+    Silver: 7000
+    Plasma: 1500
+    Diamond: 300
+
+- type: technology
+  id: IllegalBatchImplants
+  name: research-illegal-implants
+  entityIcon: IllegalBatchImplants
+  discipline: Contraband
+  tier: 2
+  cost: 16000
+  position: 6, 5
+  technologyPrerequisites:
+  - IllegalBatchNeural
+  recipeUnlocks:
+  - IllegalBatchImplants
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchBionics
+  name: illicit shipment (Bionics)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: bionics
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 300000
+  - type: EconomicContraband
+    military: false
+    percent: 45
+
+- type: latheRecipe
+  id: IllegalBatchBionics
+  result: IllegalBatchBionics
+  completetime: 450
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 12000
+    Glass: 8500
+    Plastic: 10000
+    Gold: 10000
+    Silver: 9500
+    Plasma: 4500
+    Diamond: 600
+
+- type: technology
+  id: IllegalBatchBionics
+  name: research-illegal-bionics
+  entityIcon: IllegalBatchBionics
+  discipline: Contraband
+  tier: 3
+  cost: 26000
+  position: 6, 7
+  technologyPrerequisites:
+  - IllegalBatchImplants
+  recipeUnlocks:
+  - IllegalBatchBionics
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchBoosters
+  name: illicit shipment (Boosters)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: boosters
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 65000
+  - type: EconomicContraband
+    military: true
+    percent: 30
+
+- type: latheRecipe
+  id: IllegalBatchBoosters
+  result: IllegalBatchBoosters
+  completetime: 180
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 4000
+    Glass: 5500
+    Plastic: 3000
+    Silver: 3000
+    Plasma: 3000
+    Diamond: 100
+
+- type: technology
+  id: IllegalBatchBoosters
+  name: research-illegal-boosters
+  entityIcon: IllegalBatchBoosters
+  discipline: Contraband
+  tier: 1
+  cost: 8500
+  position: 8, 3
+  technologyPrerequisites:
+  - IllegalResearchRoot
+  recipeUnlocks:
+  - IllegalBatchBoosters
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchGuidance
+  name: illicit shipment (Guidance)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: guidance
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 150000
+  - type: EconomicContraband
+    military: true
+    percent: 40
+
+- type: latheRecipe
+  id: IllegalBatchGuidance
+  result: IllegalBatchGuidance
+  completetime: 280
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 13000
+    Glass: 6000
+    Plastic: 5000
+    Gold: 4500
+    Silver: 4000
+    Plasma: 4500
+    Diamond: 300
+
+- type: technology
+  id: IllegalBatchGuidance
+  name: research-illegal-guidance
+  entityIcon: IllegalBatchGuidance
+  discipline: Contraband
+  tier: 2
+  cost: 16000
+  position: 8, 5
+  technologyPrerequisites:
+  - IllegalBatchBoosters
+  recipeUnlocks:
+  - IllegalBatchGuidance
+
+- type: entity
+  parent: BaseItem
+  id: IllegalBatchMatrix
+  name: illicit shipment (Matrix)
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Contraband/batches.rsi
+    state: matrix
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 350000
+  - type: EconomicContraband
+    military: true
+    percent: 50
+
+- type: latheRecipe
+  id: IllegalBatchMatrix
+  result: IllegalBatchMatrix
+  completetime: 490
+  materialDiscountScale: 0
+  requiresIllegalResearch: true
+  materials:
+    Steel: 20000
+    Glass: 10000
+    Plastic: 7000
+    Gold: 11000
+    Silver: 6500
+    Plasma: 10000
+    Diamond: 700
+
+- type: technology
+  id: IllegalBatchMatrix
+  name: research-illegal-matrix
+  entityIcon: IllegalBatchMatrix
+  discipline: Contraband
+  tier: 3
+  cost: 26000
+  position: 8, 7
+  technologyPrerequisites:
+  - IllegalBatchGuidance
+  recipeUnlocks:
+  - IllegalBatchMatrix
+
+- type: latheRecipePack
+  id: IllegalBatches
+  recipes:
+  - IllegalBatchMirage
+  - IllegalBatchEuphoria
+  - IllegalBatchOblivion
+  - IllegalBatchCards
+  - IllegalBatchSpoofer
+  - IllegalBatchCipher
+  - IllegalBatchNeural
+  - IllegalBatchImplants
+  - IllegalBatchBionics
+  - IllegalBatchBoosters
+  - IllegalBatchGuidance
+  - IllegalBatchMatrix

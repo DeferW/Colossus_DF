@@ -23,5 +23,10 @@ public sealed partial class LatheProducingComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public EntityUid? Actor;
+
+    // LuaM-start: sample server availability once per second and on completion.
+    public TimeSpan LastServerCheck;
+    public bool WaitingForServer;
+    // LuaM-end
 }
 

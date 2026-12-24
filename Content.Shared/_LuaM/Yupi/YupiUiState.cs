@@ -15,9 +15,11 @@ public sealed class YupiUiState : BoundUserInterfaceState
     public readonly TimeSpan NextTransfer;
 
     public readonly bool Blocked;
+    public readonly YupiEntry[] History;
 
-    public YupiUiState(string ownCode, int balance, int lowRateRemaining, TimeSpan nextTransfer, bool blocked = false)
+    public YupiUiState(string ownCode, int balance, int lowRateRemaining, TimeSpan nextTransfer, bool blocked = false, YupiEntry[]? history = null)
     {
+        History = history ?? Array.Empty<YupiEntry>();
         Blocked = blocked;
         OwnCode = ownCode;
         Balance = balance;
@@ -25,6 +27,9 @@ public sealed class YupiUiState : BoundUserInterfaceState
         NextTransfer = nextTransfer;
     }
 }
+
+[Serializable, NetSerializable]
+public sealed record YupiEntry(TimeSpan Time, string Code, int Amount, int Fee, bool Incoming);
 
 [Serializable, NetSerializable]
 public sealed class YupiTransferMessage : CartridgeMessageEvent

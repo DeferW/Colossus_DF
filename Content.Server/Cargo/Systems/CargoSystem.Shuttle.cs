@@ -1,3 +1,4 @@
+using System.Linq; // LuaM
 using Content.Server.Cargo.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Cargo;
@@ -6,6 +7,7 @@ using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Events;
 using Content.Shared.GameTicking;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // LuaM
 using Robust.Shared.Audio;
 using Content.Shared.Whitelist; // Frontier
 using Content.Server._NF.Cargo.Components; // Frontier
@@ -39,13 +41,101 @@ public sealed partial class CargoSystem
     // The maximum distance from the console to look for pallets.
 
     [Dependency] private CurrencyInjectionSystem _currencyInjection = default!;
-    [Dependency] private TsfContrabandFineSystem _tsfFine = default!; // LuaM
     private const int DefaultPalletDistance = 8;
 
     private static readonly SoundPathSpecifier ApproveSound = new("/Audio/Effects/Cargo/ping.ogg");
 
+    // LuaM-start
+    [Dependency] private SharedMapSystem _palletMap = default!;
+    private ulong _saleRevision;
+    private const int SaleSearchRadius = 5;
+
+    // Search a square, ordered once by straight-line distance between tile centres.
+    private static readonly (Vector2i Offset, int DistanceSquared)[] SaleSearchTiles =
+        (from x in Enumerable.Range(-SaleSearchRadius, 2 * SaleSearchRadius + 1)
+         from y in Enumerable.Range(-SaleSearchRadius, 2 * SaleSearchRadius + 1)
+         let distance = x * x + y * y
+         orderby distance
+         select (new Vector2i(x, y), distance)).ToArray();
+
+    private void OnPalletMove(Entity<CargoPalletComponent> ent, ref MoveEvent args)
+    {
+        if (args.Entity.Comp1.Anchored && args.OldPosition != args.NewPosition)
+            _saleRevision++;
+    }
+
+    private void PalletChanged<T>(Entity<CargoPalletComponent> ent, ref T args)
+    {
+        _saleRevision++;
+    }
+
+    private List<EntityUid> GetSalePallets(Entity<CargoPalletConsoleComponent> console, EntityUid grid)
+    {
+        var cache = console.Comp;
+        var pads = cache.SalePads;
+        var mapGrid = Comp<MapGridComponent>(grid);
+        var origin = _palletMap.TileIndicesFor(grid, mapGrid, Transform(console).Coordinates);
+        if (cache.SaleGrid == grid && cache.SaleTile == origin && cache.SaleRevision == _saleRevision)
+            return pads;
+
+        // Only topology is cached. Both sale paths still inspect current cargo.
+        pads.Clear();
+        var visited = new HashSet<Vector2i>();
+        var pending = new Queue<Vector2i>();
+        var pallets = GetEntityQuery<CargoPalletComponent>();
+        // Seed every equally near group before following cardinal links beyond the square.
+        var nearest = int.MaxValue;
+        foreach (var (offset, distance) in SaleSearchTiles)
+        {
+            if (distance > nearest)
+                break;
+
+            Visit(origin + offset);
+            if (pending.Count > 0)
+                nearest = distance;
+        }
+
+        while (pending.TryDequeue(out var tile))
+        {
+            Visit(tile + new Vector2i(1, 0));
+            Visit(tile + new Vector2i(-1, 0));
+            Visit(tile + new Vector2i(0, 1));
+            Visit(tile + new Vector2i(0, -1));
+        }
+
+        cache.SaleGrid = grid;
+        cache.SaleTile = origin;
+        cache.SaleRevision = _saleRevision;
+        return pads;
+
+        void Visit(Vector2i next)
+        {
+            if (!visited.Add(next))
+                return;
+
+            var count = pads.Count;
+            foreach (var uid in _palletMap.GetAnchoredEntities(grid, mapGrid, next))
+            {
+                if (pallets.TryComp(uid, out var pallet) && (pallet.PalletType & BuySellType.Sell) != 0 &&
+                    !TerminatingOrDeleted(uid))
+                    pads.Add(uid);
+            }
+
+            if (pads.Count != count)
+                pending.Enqueue(next);
+        }
+    }
+    // LuaM-end
+
     private void InitializeShuttle()
     {
+        // LuaM-start
+        SubscribeLocalEvent<CargoPalletComponent, ComponentStartup>((_, _, _) => _saleRevision++);
+        SubscribeLocalEvent<CargoPalletComponent, ComponentShutdown>((_, _, _) => _saleRevision++);
+        SubscribeLocalEvent<CargoPalletComponent, AnchorStateChangedEvent>(PalletChanged<AnchorStateChangedEvent>);
+        SubscribeLocalEvent<CargoPalletComponent, ReAnchorEvent>(PalletChanged<ReAnchorEvent>);
+        SubscribeLocalEvent<CargoPalletComponent, MoveEvent>(OnPalletMove);
+        // LuaM-end
         SubscribeLocalEvent<TradeStationComponent, GridSplitEvent>(OnTradeSplit);
 
         SubscribeLocalEvent<CargoShuttleConsoleComponent, ComponentStartup>(OnCargoShuttleConsoleStartup);
@@ -88,7 +178,8 @@ public sealed partial class CargoSystem
         }
 
         // Frontier: per-object market modification
-        GetPalletGoods(uid, gridUid, out var toSell, out var amount, out var noModAmount, out var blackMarketTaxAmount, out var frontierTaxAmount, out var nfsdTaxAmount, out var medicalTaxAmount, out _, out _);
+        var contraband = new ContrabandSale(EntityManager); // LuaM
+        GetPalletGoods(uid, gridUid, contraband, out var toSell, out var amount, out var noModAmount, out var blackMarketTaxAmount, out var frontierTaxAmount, out var nfsdTaxAmount, out var medicalTaxAmount, out _, out _);
 
         amount += noModAmount;
         // End Frontier
@@ -106,7 +197,7 @@ public sealed partial class CargoSystem
 
         _uiSystem.SetUiState(uid.Owner,
             CargoPalletConsoleUiKey.Sale, // Frontier: uid<uid.Owner
-            new CargoPalletConsoleInterfaceState((int)amount, toSell.Count, true, tradeCrateMultiplier, otherMultiplier));
+            new CargoPalletConsoleInterfaceState((int)amount, toSell.Count, true, tradeCrateMultiplier, otherMultiplier) { HasContraband = contraband.Total > 0 }); // LuaM
         // End Monolith
     }
 
@@ -227,7 +318,7 @@ public sealed partial class CargoSystem
         return Math.Sqrt(xDifference * xDifference + yDifference * yDifference);
     }
 
-    /// GetCargoPallets(gridUid, BuySellType.Sell) to return only Sell pads
+    // LuaM: Only purchase deliveries use the radius search.
     /// GetCargoPallets(gridUid, BuySellType.Buy) to return only Buy pads
     private List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent PalletXform)> GetCargoPallets(EntityUid consoleUid, EntityUid gridUid, BuySellType requestType = BuySellType.All)
     {
@@ -295,13 +386,15 @@ public sealed partial class CargoSystem
 
     private bool SellPallets(Entity<CargoPalletConsoleComponent> consoleUid, EntityUid gridUid, out double amount, out double noMultiplierAmount, out double blackMarketTaxAmount, out double frontierTaxAmount, out double nfsdTaxAmount, out double medicalTaxAmount, out Dictionary<string, FixedPoint2>? currencyInjections, out ProtoId<CompanyPrototype>? injectionCompany) // Frontier: first arg to Entity, add noMultiplierAmount
     {
-        GetPalletGoods(consoleUid, gridUid, out var toSell, out amount, out noMultiplierAmount, out blackMarketTaxAmount, out frontierTaxAmount, out nfsdTaxAmount, out medicalTaxAmount, out currencyInjections, out injectionCompany); // Frontier: add noMultiplierAmount
+        var contraband = new ContrabandSale(EntityManager); // LuaM
+        GetPalletGoods(consoleUid, gridUid, contraband, out var toSell, out amount, out noMultiplierAmount, out blackMarketTaxAmount, out frontierTaxAmount, out nfsdTaxAmount, out medicalTaxAmount, out currencyInjections, out injectionCompany); // Frontier: add noMultiplierAmount
 
         Log.Debug($"Cargo sold {toSell.Count} entities for {amount} (plus {noMultiplierAmount} without mods). (Taxes: Black Market: {blackMarketTaxAmount}, CO: {frontierTaxAmount}, TSFMC: {nfsdTaxAmount}, MD: {medicalTaxAmount})"); // Frontier: add section in parentheses
 
         if (toSell.Count == 0)
             return false;
 
+        EntityManager.System<CrimeSystem>().Record(consoleUid.Owner, contraband); // LuaM
         var ev = new EntitySoldEvent(toSell, gridUid); // Frontier: add gridUid
         RaiseLocalEvent(ref ev);
 
@@ -348,7 +441,7 @@ public sealed partial class CargoSystem
         }
     }
 
-    private void GetPalletGoods(Entity<CargoPalletConsoleComponent> consoleUid, EntityUid gridUid, out HashSet<EntityUid> toSell, out double amount, out double noMultiplierAmount, out double blackMarketTaxAmount, out double frontierTaxAmount, out double nfsdTaxAmount, out double medicalTaxAmount, out Dictionary<string, FixedPoint2>? currencyInjections, out ProtoId<CompanyPrototype>? injectionCompany) // Frontier: first arg to Entity, add noMultiplierAmount // Mono: add currencyInjections
+    private void GetPalletGoods(Entity<CargoPalletConsoleComponent> consoleUid, EntityUid gridUid, ContrabandSale contraband, out HashSet<EntityUid> toSell, out double amount, out double noMultiplierAmount, out double blackMarketTaxAmount, out double frontierTaxAmount, out double nfsdTaxAmount, out double medicalTaxAmount, out Dictionary<string, FixedPoint2>? currencyInjections, out ProtoId<CompanyPrototype>? injectionCompany) // Frontier: first arg to Entity, add noMultiplierAmount // Mono: add currencyInjections
     {
         amount = 0;
         noMultiplierAmount = 0;
@@ -360,7 +453,7 @@ public sealed partial class CargoSystem
         currencyInjections = null;
         injectionCompany = null;
 
-        foreach (var (palletUid, _, _) in GetCargoPallets(consoleUid, gridUid, BuySellType.Sell))
+        foreach (var palletUid in GetSalePallets(consoleUid, gridUid)) // LuaM
         {
             // Containers should already get the sell price of their children so can skip those.
             _setEnts.Clear();
@@ -389,12 +482,6 @@ public sealed partial class CargoSystem
                 if (_blacklistQuery.HasComponent(ent))
                     continue;
 
-                // Mono: Use vending machine discount pricing for cargo sales
-                var price = _pricing.GetPriceWithVendingDiscount(ent, gridUid);
-                if (price == 0)
-                    continue;
-                toSell.Add(ent);
-
                 var station = _station.GetOwningStation(ent);
                 double multiplier = 1;
 
@@ -414,6 +501,14 @@ public sealed partial class CargoSystem
                 {
                     multiplier = wildcard.ValueMultiplier;
                 }
+
+                // LuaM-start: account for nested items during the existing appraisal traversal.
+                contraband.Multiplier = HasComp<IgnoreMarketModifierComponent>(ent) ? 1 : multiplier;
+                var price = _pricing.GetPriceWithVendingDiscount(ent, gridUid, priced: contraband.Priced);
+                if (price == 0)
+                    continue;
+                toSell.Add(ent);
+                // LuaM-end
 
                 // Frontier: check for items that are immune to market modifiers
                 if (HasComp<IgnoreMarketModifierComponent>(ent))
@@ -437,7 +532,8 @@ public sealed partial class CargoSystem
                                 frontierTaxAmount += price * taxCoeff;
                                 break;
                             case SectorBankAccount.Nfsd:
-                                nfsdTaxAmount += price * taxCoeff;
+                                if (taxCoeff > 0) // LuaM: penalties are settled independently
+                                    nfsdTaxAmount += price * taxCoeff;
                                 break;
                             case SectorBankAccount.Medical:
                                 medicalTaxAmount += price * taxCoeff;
@@ -468,6 +564,70 @@ public sealed partial class CargoSystem
             }
         }
     }
+
+    // LuaM-start
+    public bool GetContractCargo(Entity<CargoPalletConsoleComponent> console, List<EntityUid> goods,
+        IReadOnlySet<string>? singles = null)
+    {
+        if (console.Comp.CashType != "Credit" || console.Comp.Whitelist != null ||
+            Transform(console).GridUid is not { } grid || !Transform(console).Anchored)
+            return false;
+
+        var seen = new HashSet<EntityUid>();
+        var pads = GetSalePallets(console, grid);
+        foreach (var pad in pads)
+        {
+            _setEnts.Clear();
+            _lookup.GetEntitiesIntersecting(pad, _setEnts, LookupFlags.Dynamic | LookupFlags.Sundries);
+            foreach (var item in _setEnts)
+            {
+                if (!seen.Add(item) || EntityManager.IsQueuedForDeletion(item) ||
+                    (TryComp<StackComponent>(item, out var stack)
+                        ? stack.Unlimited || stack.Count <= 0
+                        : !HasComp<Content.Shared.Anomaly.Components.AnomalyCoreComponent>(item) &&
+                          (MetaData(item).EntityPrototype is not { } proto ||
+                           singles?.Contains(proto.ID) != true &&
+                           !(singles?.Contains("Jug") == true && proto.Parents?.Contains("Jug") == true))) ||
+                    (TryComp<ItemTaxComponent>(item, out var tax) &&
+                     (!HasComp<Content.Shared.Weapons.Ranged.Components.GunComponent>(item) ||
+                      tax.TaxAccounts.Count != 1 ||
+                      !tax.TaxAccounts.TryGetValue(SectorBankAccount.Nfsd, out var share) || share <= 0)) ||
+                    HasComp<CurrencyInjectionOnSellComponent>(item))
+                    continue;
+
+                var xform = Transform(item);
+                var gun = HasComp<Content.Shared.Weapons.Ranged.Components.GunComponent>(item);
+                if (xform.ParentUid == grid && !xform.Anchored &&
+                    (gun || !HasContractContents(item, xform)) && CanSell(item, xform))
+                    goods.Add(item);
+            }
+        }
+        return pads.Count > 0;
+    }
+
+    private bool HasContractContents(EntityUid item, TransformComponent transform)
+    {
+        // Materials can have solution entities even when there are no stored items.
+        List<EntityUid>? attached = null;
+        var children = transform.ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (HasComp<Content.Shared.Chemistry.Components.SolutionComponent>(child))
+                continue;
+            if (TryComp<Content.Shared.Clothing.Components.ToggleableClothingComponent>(item, out var suit))
+            {
+                if (child == suit.ActionEntity || HasComp<Content.Shared.Actions.InstantActionComponent>(child))
+                    continue;
+                attached ??= EntityManager.System<Content.Shared.Clothing.EntitySystems.ToggleableClothingSystem>()
+                    .GetAttachedClothingsList(item, suit);
+                if (attached?.Contains(child) == true)
+                    continue;
+            }
+            return true;
+        }
+        return false;
+    }
+    // LuaM-end
 
     private bool CanSell(EntityUid uid, TransformComponent xform)
     {
@@ -532,9 +692,7 @@ public sealed partial class CargoSystem
             frontierTaxAmount = -frontierTaxAmount;
             _bank.TrySectorWithdraw(SectorBankAccount.Frontier, (int)frontierTaxAmount, LedgerEntryType.ColonialOutpostPenalties);
         }
-        // LuaM: the TSF fine goes through TsfContrabandFineSystem, it takes what's left if the budget is short and announces it on the TSF channel
-        if (nfsdTaxAmount < 0)
-            _tsfFine.Fine(uid, (int)-nfsdTaxAmount, "luam-tsf-fine-cargo");
+
         if (medicalTaxAmount < 0)
         {
             medicalTaxAmount = -medicalTaxAmount;

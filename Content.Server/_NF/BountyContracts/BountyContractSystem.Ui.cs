@@ -16,6 +16,7 @@ public sealed partial class BountyContractSystem
 {
     [Dependency] SectorServiceSystem _sectorService = default!;
     [Dependency] IGameTiming _timing = default!;
+    [Dependency] private Content.Server._LuaM.Yupi.YupiCartridgeSystem _tradeUi = default!; // LuaM
     private void InitializeUi()
     {
         SubscribeLocalEvent<BountyContractsCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
@@ -61,13 +62,18 @@ public sealed partial class BountyContractSystem
         if (newCollection == null)
             return null;
 
-        var isAllowedCreate = HasWriteAccess(loaderUid, newCollection.Value);
+        var isAllowedCreate = newCollection.Value.Id != "Public" && HasWriteAccess(loaderUid, newCollection.Value); // LuaM
         var isAllowedRemove = HasDeleteAccess(loaderUid, newCollection.Value);
 
         if (cartridge.Comp.Collection != newCollection)
             cartridge.Comp.Collection = newCollection;
 
-        return new BountyContractListUiState(newCollection.Value, GetReadableCollections(loaderUid), contracts, isAllowedCreate, isAllowedRemove, GetNetEntity(loaderUid), cartridge.Comp.NotificationsEnabled);
+        // LuaM-start
+        var collections = GetReadableCollections(loaderUid);
+        if (newCollection.Value.Id != "Public")
+            collections.RemoveAll(id => id.Id == "Public");
+        // LuaM-end
+        return new BountyContractListUiState(newCollection.Value, collections, contracts, isAllowedCreate, isAllowedRemove, GetNetEntity(loaderUid), cartridge.Comp.NotificationsEnabled);
     }
 
     private BountyContractCreateUiState GetCreateState(Entity<BountyContractsCartridgeComponent> cartridge, ProtoId<BountyContractCollectionPrototype> collection)
@@ -104,11 +110,26 @@ public sealed partial class BountyContractSystem
 
     private void OnUiReady(EntityUid uid, BountyContractsCartridgeComponent component, CartridgeUiReadyEvent args)
     {
-        CartridgeOpenListUi((uid, component), args.Loader);
+        // LuaM-start
+        if (!_tradeUi.OpenContracts(args.Loader))
+            CartridgeOpenListUi((uid, component), args.Loader);
+        // LuaM-end
     }
 
     private void OnUiMessage(EntityUid uid, BountyContractsCartridgeComponent component, CartridgeMessageEvent args)
     {
+        // LuaM-start
+        if (args is Content.Shared._LuaM.Trade.TradeRequest trade)
+        {
+            var loader = GetEntity(args.LoaderUid);
+            if (trade.Action == Content.Shared._LuaM.Trade.TradeAction.Exit)
+                CartridgeOpenListUi((uid, component), loader, new ProtoId<BountyContractCollectionPrototype>("Command"));
+            else if (_tradeUi.OpenContracts(loader, trade) &&
+                     trade is { Action: Content.Shared._LuaM.Trade.TradeAction.Save, Id: 0, Offer: { } offer })
+                NotifyPublicContract(loader, offer);
+            return;
+        }
+        // LuaM-end
         if (args is BountyContractCommandMessageEvent command)
             OnCommandMessage((uid, component), ref command);
         else if (args is BountyContractTryRemoveMessageEvent remove)
@@ -116,6 +137,24 @@ public sealed partial class BountyContractSystem
         else if (args is BountyContractTryCreateMessageEvent create)
             OnTryCreateMessage((uid, component), ref create);
     }
+
+    // LuaM-start
+    private void NotifyPublicContract(EntityUid source, Content.Shared._LuaM.Trade.TradeOffer offer)
+    {
+        var title = Loc.GetString("trade-notify");
+        var text = Loc.GetString("trade-notice", ("title", offer.Title),
+            ("category", Loc.GetString("trade-cat-" + offer.Category.ToString().ToLowerInvariant())),
+            ("price", offer.Total == 0 ? Loc.GetString("trade-negotiable") : Content.Shared._NF.Bank.BankSystemExtensions.ToSpesoString(offer.Total)));
+        var query = EntityQueryEnumerator<CartridgeLoaderComponent>();
+        while (query.MoveNext(out var loader, out var comp))
+        {
+            if (loader != source && HasComp<Robust.Shared.Player.ActorComponent>(Transform(loader).ParentUid) &&
+                _cartridgeLoader.TryGetProgram<BountyContractsCartridgeComponent>(loader, out _, out var app, true, comp) &&
+                app.NotificationsEnabled)
+                _cartridgeLoader.SendNotification(loader, title, text, comp);
+        }
+    }
+    // LuaM-end
 
     private void OnCommandMessage(Entity<BountyContractsCartridgeComponent> cartridge, ref BountyContractCommandMessageEvent args)
     {
@@ -152,10 +191,12 @@ public sealed partial class BountyContractSystem
     {
         var loader = GetEntity(args.LoaderUid);
 
-        if (!cartridge.Comp.CreateEnabled)
+        if (!cartridge.Comp.CreateEnabled && _timing.CurTime < cartridge.Comp.NextCreate) // LuaM
             return;
 
         var c = args.Contract;
+        if (c.Collection.Id == "Public") // LuaM: public contracts use the shared player board.
+            return;
         var author = Identity.Name(args.Actor, EntityManager);
 
         // Try to post a bounty. If it works, update the requester's UI.

@@ -4,6 +4,13 @@
   name: power sink
   description: Drains immense amounts of electricity from the grid.
   components:
+    # LuaM-start
+    - type: EconomicContraband
+      military: true
+      percent: 50
+    - type: StaticPrice
+      price: 18000
+    # LuaM-end
     - type: Item
       size: Huge
     - type: NodeContainer

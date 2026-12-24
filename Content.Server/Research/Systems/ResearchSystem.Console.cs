@@ -22,7 +22,7 @@ public sealed partial class ResearchSystem
         SubscribeLocalEvent<ResearchConsoleComponent, ResearchRegistrationChangedEvent>(OnConsoleRegistrationChanged);
         SubscribeLocalEvent<ResearchConsoleComponent, TechnologyDatabaseModifiedEvent>(OnConsoleDatabaseModified);
         SubscribeLocalEvent<ResearchConsoleComponent, TechnologyDatabaseSynchronizedEvent>(OnConsoleDatabaseSynchronized);
-        SubscribeLocalEvent<ResearchConsoleComponent, GotEmaggedEvent>(OnEmagged);
+        SubscribeLocalEvent<ResearchServerComponent, GotEmaggedEvent>(OnServerEmagged); // LuaM
     }
 
     private void OnConsoleUnlock(EntityUid uid, ResearchConsoleComponent component, ConsoleUnlockTechnologyMessage args)
@@ -120,16 +120,24 @@ public sealed partial class ResearchSystem
         UpdateConsoleInterface(uid, component);
     }
 
-    private void OnEmagged(Entity<ResearchConsoleComponent> ent, ref GotEmaggedEvent args)
+    // LuaM-start: the discipline belongs to the physical server, never its terminal.
+    private void OnServerEmagged(Entity<ResearchServerComponent> ent, ref GotEmaggedEvent args)
     {
-        if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
+        if (MetaData(ent).EntityPrototype?.ID != "ResearchAndDevelopmentServer" ||
+            !_emag.CompareFlag(args.Type, EmagType.Interaction) ||
+            _emag.CheckFlag(ent, EmagType.Interaction) ||
+            !TryComp<TechnologyDatabaseComponent>(ent, out var db) ||
+            db.SupportedDisciplines.Contains("Contraband"))
             return;
 
-        if (_emag.CheckFlag(ent, EmagType.Interaction))
-            return;
-
+        db.SupportedDisciplines = new(db.SupportedDisciplines) { "Contraband" };
+        UpdateTechnologyCards(ent, db);
+        EnsureComp<Content.Server._LuaM.Contraband.IllegalResearchComponent>(ent);
         args.Handled = true;
+        var changed = new TechnologyDatabaseModifiedEvent();
+        RaiseLocalEvent(ent.Owner, ref changed);
     }
+    // LuaM-end
 }
 
 public sealed partial class ResearchConsoleUnlockEvent : CancellableEntityEventArgs { }

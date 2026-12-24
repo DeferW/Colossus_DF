@@ -23,18 +23,27 @@ public sealed partial class YupiUiFragment : BoxContainer
     private static readonly Color GoldColor = Color.FromHex("#E8C25A");
 
     public event Action<string, int>? OnSend;
-
     private int _balance;
     private int _lowRateRemaining;
     private TimeSpan _nextTransfer;
 
     private int _shownCooldownSeconds = -1;
+    private TimeSpan? _reviewStarted;
 
     public YupiUiFragment()
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        HistoryButton.OnPressed += _ =>
+        {
+            HistoryBox.Visible = !HistoryBox.Visible;
+            TransferBox.Visible = !HistoryBox.Visible;
+            HistoryButton.Text = Loc.GetString(HistoryBox.Visible ? "yupi-back" : "yupi-history");
+            _reviewStarted = null;
+            UpdateSendButton();
+        };
+        PaintRed(HistoryButton);
         PaintRed(CopyCodeButton);
         PaintRed(SendButton);
         PaintInput(CodeInput);
@@ -54,8 +63,19 @@ public sealed partial class YupiUiFragment : BoxContainer
 
         SendButton.OnPressed += _ =>
         {
-            if (TryGetInput(out var code, out var amount))
-                OnSend?.Invoke(code, amount);
+            if (!TryGetInput(out var code, out var amount))
+                return;
+            if (_reviewStarted == null)
+            {
+                _reviewStarted = _timing.CurTime;
+                UpdateSendButton();
+                return;
+            }
+            if (_timing.CurTime < _reviewStarted.Value + TimeSpan.FromSeconds(0.5))
+                return;
+            _reviewStarted = null;
+            UpdateSendButton();
+            OnSend?.Invoke(code, amount);
         };
 
         UpdatePreview();
@@ -93,6 +113,20 @@ public sealed partial class YupiUiFragment : BoxContainer
     public void UpdateState(YupiUiState state)
     {
         BlockedBanner.Visible = state.Blocked;
+        HistoryBox.RemoveAllChildren();
+        if (state.History.Length == 0)
+            HistoryBox.AddChild(new Label { Text = Loc.GetString("yupi-empty") });
+        for (var i = state.History.Length - 1; i >= 0; i--)
+        {
+            var entry = state.History[i];
+            var line = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(4) };
+            var text = Loc.GetString(entry.Incoming ? "yupi-in" : "yupi-out",
+                ("time", $"{(int)entry.Time.TotalHours:D2}:{entry.Time.Minutes:D2}:{entry.Time.Seconds:D2}"),
+                ("code", entry.Code), ("amount", YupiRules.FormatCredits(entry.Amount)),
+                ("fee", YupiRules.FormatCredits(entry.Fee)), ("total", YupiRules.FormatCredits(entry.Amount + entry.Fee)));
+            line.SetMessage(FormattedMessage.FromUnformatted(text), entry.Incoming ? Color.LightGreen : GoldColor);
+            HistoryBox.AddChild(line);
+        }
         MainBackground.Visible = !state.Blocked;
         if (state.Blocked)
         {
@@ -118,6 +152,11 @@ public sealed partial class YupiUiFragment : BoxContainer
     {
         base.FrameUpdate(args);
 
+        if (_reviewStarted is { } start && _timing.CurTime >= start + TimeSpan.FromSeconds(6))
+        {
+            _reviewStarted = null;
+            UpdateSendButton();
+        }
         var seconds = GetCooldownSeconds();
         if (seconds == _shownCooldownSeconds)
             return;
@@ -128,6 +167,7 @@ public sealed partial class YupiUiFragment : BoxContainer
 
     private void UpdatePreview()
     {
+        _reviewStarted = null;
         string text;
         if (!TryParseAmount(AmountInput.Text, out var amount) || amount <= 0)
         {
@@ -140,7 +180,7 @@ public sealed partial class YupiUiFragment : BoxContainer
             var commission = YupiRules.GetCommission(amount, _lowRateRemaining);
             text = Loc.GetString("yupi-ui-commission-preview",
                 ("commission", YupiRules.FormatCredits(commission)),
-                ("net", YupiRules.FormatCredits(amount - commission)));
+                ("total", YupiRules.FormatCredits(amount + commission)));
         }
 
         CommissionLabel.SetMessage(FormattedMessage.FromUnformatted(text), HintColor);
@@ -153,6 +193,8 @@ public sealed partial class YupiUiFragment : BoxContainer
         SendButton.Text = seconds > 0
             ? Loc.GetString("yupi-ui-send-cooldown", ("time", $"{seconds / 60}:{seconds % 60:D2}"))
             : Loc.GetString("yupi-ui-send");
+        if (seconds == 0 && _reviewStarted != null && TryGetInput(out var code, out var amount))
+            SendButton.Text = Loc.GetString("trade-direct", ("amount", YupiRules.FormatCredits(amount)), ("code", code));
         SendButton.Disabled = seconds > 0 || !TryGetInput(out _, out _);
         PaintRed(SendButton);
     }
@@ -168,8 +210,7 @@ public sealed partial class YupiUiFragment : BoxContainer
         code = YupiRules.NormalizeCode(CodeInput.Text);
         return TryParseAmount(AmountInput.Text, out amount)
                && amount > 0
-               && amount <= _balance
-               && amount > YupiRules.GetCommission(amount, _lowRateRemaining)
+               && amount + YupiRules.GetCommission(amount, _lowRateRemaining) <= _balance
                && YupiRules.IsValidCode(code);
     }
 

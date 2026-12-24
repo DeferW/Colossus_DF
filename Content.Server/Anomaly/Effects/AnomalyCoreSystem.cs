@@ -19,7 +19,7 @@ public sealed partial class AnomalyCoreSystem : EntitySystem
     private void OnGetPrice(Entity<AnomalyCoreComponent> core, ref PriceCalculationEvent args)
     {
         // Frontier: quick path
-        if (core.Comp.EndPrice == core.Comp.StartPrice)
+        if (core.Comp.EndPrice == core.Comp.StartPrice || core.Comp.TimeToDecay <= 0) // LuaM: inert cores have no decay interval.
         {
             args.Price = core.Comp.EndPrice;
             return;

@@ -299,14 +299,17 @@ public sealed partial class PricingSystem : EntitySystem
     /// <param name="currentGrid">The grid where the entity is being sold</param>
     /// <param name="includeContents">Whether to include contained entities</param>
     /// <returns>The price with vending machine discount applied if applicable</returns>
-    public double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, bool includeContents = true)
+    public double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, bool includeContents = true, Action<EntityUid, double>? priced = null) // LuaM
     {
         var ev = new PriceCalculationEvent();
         ev.Price = 0;
         RaiseLocalEvent(uid, ref ev);
 
         if (ev.Handled)
+        {
+            priced?.Invoke(uid, ev.Price); // LuaM
             return ev.Price;
+        }
 
         var price = ev.Price;
         price += GetMaterialsPrice(uid);
@@ -322,6 +325,7 @@ public sealed partial class PricingSystem : EntitySystem
             price += GetStaticPriceWithVendingDiscount(uid, currentGrid);
         }
 
+        priced?.Invoke(uid, price); // LuaM: own value only, before children
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
         {
             foreach (var container in containers.Containers.Values)
@@ -332,7 +336,7 @@ public sealed partial class PricingSystem : EntitySystem
                     if (HasComp<OrganComponent>(ent) && HasComp<BodyPartComponent>(uid)) // Skip organs
                         continue;
                     // LuaM-end
-                    price += GetPriceWithVendingDiscount(ent, currentGrid);
+                    price += GetPriceWithVendingDiscount(ent, currentGrid, priced: priced); // LuaM
                 }
             }
         }

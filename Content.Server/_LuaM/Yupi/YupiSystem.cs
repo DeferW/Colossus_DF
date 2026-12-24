@@ -37,7 +37,34 @@ public sealed partial class YupiSystem : EntitySystem
 
     private readonly Dictionary<NetUserId, Queue<(TimeSpan Time, int Amount)>> _sent = new();
 
+    private readonly Dictionary<EntityUid, Queue<YupiEntry>> _history = new();
+
+    public YupiEntry[] History(EntityUid account) =>
+        _history.TryGetValue(account, out var entries) ? entries.ToArray() : Array.Empty<YupiEntry>();
+
+    private void Record(EntityUid owner, YupiEntry entry)
+    {
+        if (!_history.TryGetValue(owner, out var entries))
+            _history[owner] = entries = new Queue<YupiEntry>();
+        if (entries.Count == 50)
+            entries.Dequeue();
+        entries.Enqueue(entry);
+    }
+
     private readonly Dictionary<NetUserId, TimeSpan> _lastTransfer = new();
+
+    // LuaM-start
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(_ =>
+        {
+            _history.Clear();
+            _sent.Clear();
+            _lastTransfer.Clear();
+        });
+    }
+    // LuaM-end
 
     public string GetOrCreateCode(EntityUid mob)
     {
@@ -50,6 +77,11 @@ public sealed partial class YupiSystem : EntitySystem
 
         return account.Code;
     }
+
+    // LuaM-start
+    public bool HasCode(EntityUid mob, string code) =>
+        TryComp<YupiAccountComponent>(mob, out var account) && account.Code == code;
+    // LuaM-end
 
     public bool TryFindByCode(string code, out EntityUid mob)
     {
@@ -129,29 +161,32 @@ public sealed partial class YupiSystem : EntitySystem
         if (HasComp<IronmanComponent>(target))
             return YupiTransferResult.InvalidTarget;
 
-        if (!TryComp<BankAccountComponent>(target, out var targetBank) || !_bank.TryGetBalance(target, out _))
+        if (!HasComp<BankAccountComponent>(target) || !_bank.TryGetBalance(target, out var targetBalance))
             return YupiTransferResult.TargetUnavailable;
 
         commission = (int) YupiRules.GetCommission(amount, GetLowRateRemaining(user));
-        var net = amount - commission;
-        if (net <= 0)
+        var total = (long)amount + commission;
+        if (total > int.MaxValue)
             return YupiTransferResult.InvalidAmount;
+        if (!_bank.TryGetBalance(sender, out var balance) || balance < total)
+            return YupiTransferResult.InsufficientFunds;
+        if (targetBalance > int.MaxValue - amount)
+            return YupiTransferResult.TargetUnavailable;
 
-        if (!_bank.TryGetBalance(sender, out var balance) || balance < amount)
+        if (!_bank.TryBankWithdraw(sender, (int)total))
             return YupiTransferResult.InsufficientFunds;
 
-        _bank.GetTaxedDepositAmount(net, targetBank.Balance, out received, out _);
-
-        if (!_bank.TryBankWithdraw(sender, amount))
-            return YupiTransferResult.InsufficientFunds;
-
-        if (!_bank.TryBankDeposit(target, net))
+        // Transfers move already banked funds. Only the sender pays the YUPI fee.
+        if (!_bank.TryBankDeposit(target, amount, tax: false))
         {
-            _bank.TryBankDeposit(sender, amount, tax: false);
-            Log.Error($"YUPI transfer of {amount} from {ToPrettyString(sender)} to {ToPrettyString(target)} failed on deposit, refunded");
+            if (!_bank.TryBankDeposit(sender, (int)total, tax: false))
+                Log.Error($"YUPI refund failed for {ToPrettyString(sender)}: {total}");
             return YupiTransferResult.TargetUnavailable;
         }
 
+        received = amount;
+        Record(sender, new YupiEntry(now, targetCode, amount, commission, false));
+        Record(target, new YupiEntry(now, GetOrCreateCode(sender), amount, 0, true));
         if (!_sent.TryGetValue(user, out var sent))
             _sent[user] = sent = new Queue<(TimeSpan, int)>();
         sent.Enqueue((now, amount));
@@ -159,7 +194,7 @@ public sealed partial class YupiSystem : EntitySystem
 
         _adminLogger.Add(LogType.ATMUsage,
             LogImpact.Medium,
-            $"{ToPrettyString(sender):actor} sent {amount} via YUPI to {ToPrettyString(target):subject} (commission {commission}, received {net}, of which {net - received} went to savings)");
+            $"{ToPrettyString(sender):actor} sent {amount} via YUPI to {ToPrettyString(target):subject} (fee {commission}, debited {total}, received {received})");
 
         return YupiTransferResult.Success;
     }

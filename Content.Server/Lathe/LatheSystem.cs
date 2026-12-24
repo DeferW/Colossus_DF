@@ -104,6 +104,30 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<LatheComponent, SignalReceivedEvent>(OnSignalReceived);
             SubscribeLocalEvent<LatheHeatProducingComponent, ExaminedEvent>(OnHeatExamine);
         }
+        // LuaM-start: stale client databases and disk unlocks cannot authorize production.
+        private bool CanPrintContraband(EntityUid uid, LatheRecipePrototype recipe, bool claim = false)
+        {
+            if (!TryComp<ResearchClientComponent>(uid, out var client) || client.Server is not { } server ||
+                !TryComp<TechnologyDatabaseComponent>(server, out var db) ||
+                Transform(uid).GridUid is not { } grid || Transform(server).GridUid != grid ||
+                !this.IsPowered(server, EntityManager) || !db.UnlockedRecipes.Contains(recipe.ID))
+                return false;
+
+            if (!TryComp<Content.Server._LuaM.Contraband.IllegalResearchComponent>(server, out var illegal))
+                return MetaData(server).EntityPrototype?.ID == "ResearchAndDevelopmentServerDebug";
+
+            if (illegal.Printer is { } other && other != uid &&
+                TryComp<ResearchClientComponent>(other, out var connection) && connection.Server == server &&
+                TryComp<LatheComponent>(other, out var printer) && printer.CurrentRecipe?.RequiresIllegalResearch == true &&
+                HasComp<LatheProducingComponent>(other) && Transform(other).GridUid == grid)
+                return false;
+
+            if (claim)
+                illegal.Printer = uid;
+            return true;
+        }
+        // LuaM-end
+
         public override void Update(float frameTime)
         {
             // Mono
@@ -128,6 +152,23 @@ namespace Content.Server.Lathe
                 if (lathe.CurrentRecipe == null)
                     continue;
 
+                // LuaM-start: suspend without consuming a second batch of materials.
+                if (lathe.CurrentRecipe.RequiresIllegalResearch)
+                {
+                    var now = _timing.CurTime;
+                    var elapsed = now - comp.LastServerCheck;
+                    if (elapsed >= TimeSpan.FromSeconds(1) || now - comp.StartTime >= comp.ProductionLength)
+                    {
+                        var waiting = !CanPrintContraband(uid, lathe.CurrentRecipe, true);
+                        if (waiting || comp.WaitingForServer)
+                            comp.StartTime += elapsed;
+                        comp.WaitingForServer = waiting;
+                        comp.LastServerCheck = now;
+                    }
+                    if (comp.WaitingForServer)
+                        continue;
+                }
+                // LuaM-end
                 if (_timing.CurTime - comp.StartTime >= comp.ProductionLength)
                     FinishProducing(uid, lathe);
             }
@@ -271,6 +312,11 @@ namespace Content.Server.Lathe
             var batch = component.Queue.First();
             var actor = batch.Actor; // Mono: Adds actor
             var recipe = batch.Recipe;
+            // LuaM-start
+            var illegal = recipe.RequiresIllegalResearch;
+            if (illegal && !CanPrintContraband(uid, recipe))
+                return false;
+            // LuaM-end
             // <Mono> - resources now consumed as the production goes
             if (!CanProduce(uid, recipe, 1, component))
             {
@@ -339,7 +385,14 @@ namespace Content.Server.Lathe
 
             var lathe = EnsureComp<LatheProducingComponent>(uid);
             lathe.StartTime = _timing.CurTime;
-            lathe.ProductionLength = time * component.FinalTimeMultiplier; // Frontier: TimeMultiplier<FinalTimeMultiplier
+            // LuaM-start: clandestine processing uses the server's fixed cycle.
+            lathe.ProductionLength = illegal ? recipe.CompleteTime : time * component.FinalTimeMultiplier;
+            if (illegal)
+            {
+                lathe.LastServerCheck = lathe.StartTime;
+                lathe.WaitingForServer = !CanPrintContraband(uid, recipe, true);
+            }
+            // LuaM-end
             lathe.Actor = GetEntity(actor);
             component.CurrentRecipe = recipe;
 
@@ -350,7 +403,7 @@ namespace Content.Server.Lathe
             UpdateRunningAppearance(uid, true);
             UpdateUserInterfaceState(uid, component);
 
-            if (time == TimeSpan.Zero)
+            if (lathe.ProductionLength == TimeSpan.Zero) // LuaM
             {
                 FinishProducing(uid, component, lathe);
             }
@@ -373,7 +426,8 @@ namespace Content.Server.Lathe
                         // Frontier: adjust price before merge (stack prices changed once)
                         if (result.Valid)
                         {
-                            ModifyPrintedEntityPrice(uid, comp, result);
+                            if (!comp.CurrentRecipe.RequiresIllegalResearch) // LuaM: fixed shipment price
+                                ModifyPrintedEntityPrice(uid, comp, result);
                             // End Frontier
 
                             // Mono: Handle printable contraband

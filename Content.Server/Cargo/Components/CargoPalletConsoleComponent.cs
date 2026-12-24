@@ -13,7 +13,14 @@ public sealed partial class CargoPalletConsoleComponent : Component
     public ProtoId<StackPrototype> CashType = "Credit";
 
     // Frontier
-    // The distance in a radius around the console to check for cargo pallets
+    // LuaM-start
+    internal ulong SaleRevision;
+    internal EntityUid SaleGrid;
+    internal Vector2i SaleTile;
+    internal readonly List<EntityUid> SalePads = new();
+    // LuaM-end
+
+    // Radius for purchase deliveries only. // LuaM
     // Can be modified individually when mapping, so that consoles have a further reach
     [DataField("palletDistance")]
     public int PalletDistance = 8;

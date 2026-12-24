@@ -22,6 +22,17 @@ public sealed class CargoPalletConsoleBoundUserInterface : BoundUserInterface
         _menu = this.CreateWindow<CargoPalletMenu>();
         _menu.AppraiseRequested += OnAppraisal;
         _menu.SellRequested += OnSell;
+        // LuaM-start
+        _menu.Request += request => SendMessage(request);
+        _menu.SetupContracts();
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+        if (message is Content.Shared._LuaM.Contracts.ContractBoard board)
+            _menu?.ShowBoard(board);
+        // LuaM-end
     }
 
     private void OnAppraisal()
@@ -42,6 +53,7 @@ public sealed class CargoPalletConsoleBoundUserInterface : BoundUserInterface
             return;
 
         _menu?.SetEnabled(palletState.Enabled);
+        _menu?.SetCrimeWarning(palletState.HasContraband); // LuaM
         _menu?.SetAppraisal(palletState.Appraisal);
         _menu?.SetCount(palletState.Count);
         _menu?.SetTradeCrateMultiplier(palletState.TradeCrateMultiplier);

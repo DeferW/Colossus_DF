@@ -62,6 +62,10 @@ public sealed class GuidebookNavigationExamplesTests
                         research.SelectTech(technology, ResearchAvailability.Available);
                         Assert.That(research.CurrentTech?.Id, Is.EqualTo("BasicParts"));
                         Assert.That(research.GuidebookReadOnly, Is.True);
+                        Assert.That(research.GuidebookDisciplines, Does.Contain("Contraband"));
+                        var root = new ProtoId<TechnologyPrototype>("IllegalResearchRoot");
+                        research.SelectTech(pair.Client.ResolveDependency<IPrototypeManager>().Index(root), ResearchAvailability.Available);
+                        Assert.That(research.CurrentTech?.Id, Is.EqualTo(root.Id));
                     }
                     if (window is SalvageExpeditionWindow expedition)
                         Assert.That(expedition.Title, Does.Contain("Учебная"));

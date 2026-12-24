@@ -88,6 +88,9 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["TSFMC_org"] = "crew",
         ["TSFMC_SOP"] = "work",
         ["ColossusTSFCode"] = "manual",
+        ["ColossusSecurityCode"] = "shield",
+        ["ColossusOrders"] = "manual",
+        ["ColossusIllegalResearch"] = "work",
         ["USSP_Entry"] = "flag",
         ["USSP_SoP"] = "manual",
         ["ColossusCatalogueWeapons"] = "combat",
@@ -200,6 +203,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["Bank"] = "ComputerBankATM",
         ["SafetyDepositBox"] = "SafetyDepositBoxMedium",
         ["CargoHauling"] = "CrateTradeSecureNormal",
+        ["LuaMSupplyContracts"] = "ComputerPalletConsoleNFNormalMarket", // LuaM
         ["ColossusCourier"] = "DeliveryCourierPDA",
         ["LuaMContraband"] = "ContrabandPallet",
         ["LuaMDroneLoot"] = "ClothingBackpackDroneLootT1",
